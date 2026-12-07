@@ -1,15 +1,18 @@
-name: Auto-Update GitHub Stats Telemetry
+name: Auto-Update GitHub Stats & Live Activity
 
 on:
   schedule:
-    # Run automatically every 4 hours
-    - cron: '0 */4 * * *'
+    # Fastest GitHub Actions polling interval (every 5 minutes)
+    - cron: '*/5 * * * *'
   push:
     branches:
       - main
     paths-ignore:
       - 'assets/*.svg'
       - 'README.md'
+  repository_dispatch:
+    # Instant trigger from other repos or GitHub webhooks
+    types: [github-activity]
   workflow_dispatch:
 
 permissions:
@@ -29,13 +32,13 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Run Stats Generator
+      - name: Run Stats, Sentry & Live Activity Generators
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python scripts/update_stats.py
 
-      - name: Commit and Push Updated Stats
+      - name: Commit and Push Updated Telemetry
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"

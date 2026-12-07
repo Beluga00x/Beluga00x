@@ -55,18 +55,10 @@
 </p>
 
 <p align="center">
-  <a href="https://discord.com/users/1053178126865276959">
-    <img src="assets/discord-live-status.svg?v=1" width="100%" alt="Beluga00x Live Discord Rich Presence" />
+  <a href="https://github.com/Beluga00x?tab=overview">
+    <img src="assets/github-live-activity.svg?v=1" width="100%" alt="Beluga00x Live GitHub Activity and Commit Stream" />
   </a>
 </p>
-
-<!-- Optional instant zero-commit card (works after joining https://discord.gg/lanyard):
-<p align="center">
-  <a href="https://discord.com/users/1053178126865276959">
-    <img src="https://lanyard.cnrad.dev/api/1053178126865276959?theme=dark&bg=0D1117&borderRadius=10px&showDisplayName=true&animatedDecoration=true" alt="Discord Presence" />
-  </a>
-</p>
--->
 
 ---
 

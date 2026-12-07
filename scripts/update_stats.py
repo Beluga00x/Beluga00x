@@ -691,6 +691,9 @@ def main():
     import generate_sentry
     generate_sentry.main()
 
+    import generate_activity
+    generate_activity.main()
+
 
 if __name__ == "__main__":
     main()
