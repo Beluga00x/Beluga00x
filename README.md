@@ -4,7 +4,7 @@
 
 <div align="center">
   <!-- Bespoke Animated Hero Banner -->
-  <img src="assets/beluga-hero-banner.svg?v=1" width="100%" alt="Beluga00x Hero Banner" />
+  <img src="assets/beluga-hero-banner.svg?v=2" width="100%" alt="Beluga00x Hero Banner" />
 
   <br /><br />
 
@@ -24,7 +24,7 @@
 ## 🖥️ Identity & Core Stack
 
 <p align="center">
-  <img src="assets/cyber-terminal-animated.svg?v=3" width="100%" alt="Beluga00x Abyss Shell Profile" />
+  <img src="assets/cyber-terminal-animated.svg?v=4" width="100%" alt="Beluga00x Abyss Shell Profile" />
 </p>
 
 ---

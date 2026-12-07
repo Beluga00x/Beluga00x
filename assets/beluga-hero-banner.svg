@@ -90,18 +90,56 @@
     <circle cx="812" cy="88" r="2" fill="#34D399" class="p-dot-3" />
   </g>
 
-  <!-- Left Geometric Beluga Sonar Emblem -->
+  <!-- Left Cyber-Styled Beluga Cat Sonar Emblem -->
   <g transform="translate(102, 105)">
-    <circle cx="0" cy="0" r="56" fill="#0B1120" stroke="#1E293B" stroke-width="1.2" />
-    <circle cx="0" cy="0" r="42" fill="none" stroke="#334155" stroke-width="0.9" stroke-dasharray="3 4" />
+    <circle cx="0" cy="0" r="56" fill="#0B1120" stroke="#263147" stroke-width="1.4" />
+    <circle cx="0" cy="0" r="46" fill="none" stroke="#334155" stroke-width="0.9" stroke-dasharray="3 4" />
     <circle cx="0" cy="0" r="18" stroke="#38BDF8" class="sonar-1" />
     <circle cx="0" cy="0" r="18" stroke="#7C3AED" class="sonar-2" />
 
-    <!-- Stylized Geometric Beluga Silhouette Crest -->
-    <path d="M -26 6 C -26 -14, -6 -24, 14 -18 C 26 -14, 32 -4, 30 4 C 24 6, 18 5, 13 8 C 5 14, -4 20, -14 23 C -18 16, -22 14, -30 17 C -26 11, -26 9, -26 6 Z"
-          fill="url(#accentVioletCyan)" opacity="0.95" />
-    <circle cx="15" cy="-6" r="2.2" fill="#060913" />
-    <path d="M -18 3 C -8 -3, 2 -2, 10 1" stroke="#060913" stroke-width="1.4" stroke-linecap="round" opacity="0.45" />
+    <!-- Clipped Portrait Circle -->
+    <clipPath id="catPortraitClip">
+      <circle cx="0" cy="0" r="40" />
+    </clipPath>
+    <g clip-path="url(#catPortraitClip)">
+      <circle cx="0" cy="0" r="40" fill="#111827" />
+      <!-- Neck / Shoulders -->
+      <path d="M -28 42 C -26 22, -14 16, 0 16 C 14 16, 26 22, 28 42 Z" fill="#E2E8F0" />
+      <!-- Cyber Collar Band -->
+      <path d="M -18 23 Q 0 30 18 23" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" fill="none" />
+      <circle cx="0" cy="27" r="3" fill="#7C3AED" stroke="#38BDF8" stroke-width="1.2" />
+
+      <!-- Ears -->
+      <polygon points="-24,-6 -28,-32 -7,-19" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1" stroke-linejoin="round" />
+      <polygon points="24,-6 28,-32 7,-19" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1" stroke-linejoin="round" />
+      <polygon points="-22,-10 -24,-26 -11,-17" fill="#F472B6" opacity="0.55" />
+      <polygon points="22,-10 24,-26 11,-17" fill="#F472B6" opacity="0.55" />
+
+      <!-- Fluffy White Cat Head -->
+      <ellipse cx="0" cy="1" rx="26" ry="22" fill="#F8FAFC" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.3" />
+      <!-- Subtle Cheek Shading -->
+      <ellipse cx="-16" cy="7" rx="5" ry="2.5" fill="#F472B6" opacity="0.22" />
+      <ellipse cx="16" cy="7" rx="5" ry="2.5" fill="#F472B6" opacity="0.22" />
+
+      <!-- Wide-Set Expressive Beluga Cat Eyes -->
+      <ellipse cx="-10" cy="-2" rx="4.2" ry="3.8" fill="#0F172A" />
+      <ellipse cx="10" cy="-2" rx="4.2" ry="3.8" fill="#0F172A" />
+      <circle cx="-11.3" cy="-3.3" r="1.4" fill="#FFFFFF" />
+      <circle cx="8.7" cy="-3.3" r="1.4" fill="#FFFFFF" />
+      <circle cx="-8.8" cy="-0.8" r="0.7" fill="#38BDF8" />
+      <circle cx="11.2" cy="-0.8" r="0.7" fill="#38BDF8" />
+
+      <!-- Nose & Iconic Polite Smirk -->
+      <polygon points="-2.6,4 2.6,4 0,7" fill="#FB7185" />
+      <path d="M -8 10.5 Q -3 13 0 9.5 Q 4 13.5 10 9" stroke="#334155" stroke-width="1.6" stroke-linecap="round" fill="none" />
+
+      <!-- Whiskers -->
+      <line x1="-18" y1="5" x2="-28" y2="3" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" />
+      <line x1="-18" y1="8.5" x2="-28" y2="9.5" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" />
+      <line x1="18" y1="5" x2="28" y2="3" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" />
+      <line x1="18" y1="8.5" x2="28" y2="9.5" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" />
+    </g>
+    <circle cx="0" cy="0" r="40" fill="none" stroke="url(#accentVioletCyan)" stroke-width="1.6" />
   </g>
 
   <!-- Center-Right Typography Block -->
