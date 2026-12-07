@@ -195,29 +195,29 @@ def build_svg(rows) -> str:
       .pulse-dot {{ animation: pulseLed 2s ease-in-out infinite; }}
     </style>
     <linearGradient id="feedAccent" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#22D3EE"/>
-      <stop offset="50%" stop-color="#00BFA6"/>
-      <stop offset="100%" stop-color="#39D353"/>
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="50%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#34D399"/>
     </linearGradient>
     <pattern id="feedGrid" width="14" height="14" patternUnits="userSpaceOnUse">
-      <path d="M 14 0 L 0 0 0 14" fill="none" stroke="#21262D" stroke-width="0.5" stroke-opacity="0.4"/>
+      <path d="M 14 0 L 0 0 0 14" fill="none" stroke="#1E293B" stroke-width="0.5" stroke-opacity="0.45"/>
     </pattern>
   </defs>
 
-  <rect x="1.5" y="1.5" width="877" height="211" rx="10" fill="#0D1117" stroke="#30363D" stroke-width="1.3" />
-  <rect x="1.5" y="1.5" width="877" height="211" rx="10" fill="url(#feedGrid)" />
+  <rect x="1.5" y="1.5" width="877" height="211" rx="12" fill="#080C16" stroke="#263147" stroke-width="1.3" />
+  <rect x="1.5" y="1.5" width="877" height="211" rx="12" fill="url(#feedGrid)" />
   <line x1="20" y1="2" x2="860" y2="2" stroke="url(#feedAccent)" stroke-width="2" />
 
   <!-- Top Header -->
   <g transform="translate(20, 24)">
-    <rect width="6" height="12" rx="1" fill="#22D3EE" />
-    <text x="14" y="10" class="mono" font-size="10" font-weight="700" fill="#22D3EE">GITHUB // REAL-TIME ACTIVITY &amp; COMMIT STREAM</text>
+    <rect width="6" height="12" rx="1" fill="#38BDF8" />
+    <text x="14" y="10" class="mono" font-size="10" font-weight="700" fill="#38BDF8">GITHUB // REAL-TIME ACTIVITY &amp; COMMIT STREAM</text>
 
-    <rect x="618" y="-5" width="222" height="20" rx="10" fill="#0E3320" stroke="#238636" stroke-width="0.8" />
-    <circle cx="631" cy="5" r="3" fill="#39D353" class="pulse-dot" />
-    <text x="641" y="8.5" class="mono" font-size="8.5" font-weight="700" fill="#39D353">LATEST: {latest_time} (UTC+5:30)</text>
+    <rect x="618" y="-5" width="222" height="20" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="0.8" />
+    <circle cx="631" cy="5" r="3" fill="#34D399" class="pulse-dot" />
+    <text x="641" y="8.5" class="mono" font-size="8.5" font-weight="700" fill="#38BDF8">LATEST: {latest_time} (UTC+5:30)</text>
   </g>
-  <line x1="20" y1="43" x2="860" y2="43" stroke="#21262D" stroke-width="1" />
+  <line x1="20" y1="43" x2="860" y2="43" stroke="#1E293B" stroke-width="1" />
 
   <!-- Live Event Rows -->
   {rows_svg}
