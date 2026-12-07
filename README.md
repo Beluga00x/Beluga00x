@@ -13,8 +13,10 @@
 
   <!-- Quick Navigation Pills -->
   <a href="#whoami"><img src="https://img.shields.io/badge/Terminal-0D1117?style=flat-square&logo=gnubash&logoColor=22D3EE" alt="Terminal" /></a>
-  <a href="#-security-labs--featured-projects"><img src="https://img.shields.io/badge/Projects-0D1117?style=flat-square&logo=rust&logoColor=22D3EE" alt="Projects" /></a>
+  <a href="#-live-security--systems-telemetry"><img src="https://img.shields.io/badge/Telemetry-0D1117?style=flat-square&logo=securityscorecard&logoColor=22D3EE" alt="Telemetry" /></a>
+  <a href="#-featured-engineering--open-source-projects"><img src="https://img.shields.io/badge/Projects-0D1117?style=flat-square&logo=rust&logoColor=22D3EE" alt="Projects" /></a>
   <a href="#-technical-arsenal--tooling-matrix"><img src="https://img.shields.io/badge/Tech_Arsenal-0D1117?style=flat-square&logo=target&logoColor=22D3EE" alt="Arsenal" /></a>
+  <a href="#-progression--engineering-roadmap"><img src="https://img.shields.io/badge/Roadmap-0D1117?style=flat-square&logo=git&logoColor=22D3EE" alt="Roadmap" /></a>
   <a href="#-activity--development-velocity"><img src="https://img.shields.io/badge/Analytics-0D1117?style=flat-square&logo=chartdotjs&logoColor=22D3EE" alt="Analytics" /></a>
   <a href="#-connect--inquiries"><img src="https://img.shields.io/badge/Contact-0D1117?style=flat-square&logo=discord&logoColor=22D3EE" alt="Contact" /></a>
 
@@ -37,22 +39,44 @@
 <h2 id="whoami">🖥️ whoami</h2>
 
 <p align="center">
-  <img src="assets/cyber-terminal-animated.svg?v=1" width="100%" alt="Beluga00x Cyber Security Terminal Console" />
+  <img src="assets/cyber-terminal-animated.svg?v=2" width="100%" alt="Beluga00x Cyber Security Terminal Console" />
+</p>
+
+<p align="center">
+  <img src="assets/engineering-pillars.svg?v=1" width="100%" alt="Beluga00x Core Engineering Pillars" />
 </p>
 
 ---
 
-## 🎯 Security Labs & Featured Projects
+## 🛡️ Live Security & Systems Telemetry
 
-<div align="center">
-  <a href="https://github.com/Beluga00x/Discord-Quest-Runner"><img src="https://img.shields.io/badge/Discord--Quest--Runner-Rust%20Desktop%20Utility-1A2332?style=for-the-badge&logo=rust&logoColor=DEA584" alt="Discord Quest Runner" /></a>
+<p align="center">
+  <img src="assets/cyber-defense-matrix.svg?v=1" width="100%" alt="Beluga00x Live Cyber Defense and Systems Telemetry HUD" />
+</p>
+
+---
+
+## 🚀 Featured Engineering & Open-Source Projects
+
+<p align="center">
+  <a href="https://github.com/Beluga00x/Discord-Quest-Runner">
+    <img src="assets/project-discord-quest-runner.svg?v=1" width="48%" alt="Discord-Quest-Runner Project Card" />
+  </a>
   &nbsp;
-  <a href="https://github.com/Beluga00x/Discord-badge-Framing"><img src="https://img.shields.io/badge/Discord--badge--Framing-JavaScript-111927?style=for-the-badge&logo=javascript&logoColor=F7DF1E" alt="Discord Badge Framing" /></a>
+  <a href="https://github.com/Beluga00x/Wand-Enhancer">
+    <img src="assets/project-wand-enhancer.svg?v=1" width="48%" alt="Wand-Enhancer Project Card" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Beluga00x/Discord-badge-Framing">
+    <img src="assets/project-discord-badge-framing.svg?v=1" width="48%" alt="Discord-badge-Framing Project Card" />
+  </a>
   &nbsp;
-  <a href="https://github.com/Beluga00x/Wand-Enhancer"><img src="https://img.shields.io/badge/Wand--Enhancer-C%23%20Extension-1A1A1A?style=for-the-badge&logo=csharp&logoColor=9B4F96" alt="Wand Enhancer" /></a>
-  &nbsp;
-  <a href="https://owasp.org"><img src="https://img.shields.io/badge/Cybersecurity-Defensive%20%26%20Lab%20Practice-000000?style=for-the-badge&logo=owasp&logoColor=white" alt="Cybersecurity" /></a>
-</div>
+  <a href="https://github.com/Beluga00x/3x-ui-speed-limit">
+    <img src="assets/project-3x-ui-speed-limit.svg?v=1" width="48%" alt="3x-ui-speed-limit Project Card" />
+  </a>
+</p>
 
 ---
 
@@ -88,6 +112,14 @@
 
 ---
 
+## 🗺️ Progression & Engineering Roadmap
+
+<p align="center">
+  <img src="assets/animated-cyber-roadmap.svg?v=1" width="100%" alt="Beluga00x Engineering and Cybersecurity Progression Roadmap" />
+</p>
+
+---
+
 ## 📈 Activity & Development Velocity
 
 <!-- Among Us Tactical Sentry Walk and Delayed Fire Animation -->
@@ -107,7 +139,7 @@
 <div align="center">
 
 <p align="center">
-  Feel free to reach out for cybersecurity collaboration, automation tooling, or gaming tech discussions.
+  Feel free to reach out for cybersecurity collaboration, systems automation, or gaming tech discussions.
 </p>
 
 <table align="center" width="100%">
