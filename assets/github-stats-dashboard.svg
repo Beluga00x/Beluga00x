@@ -1,0 +1,426 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 790" width="100%" height="100%" role="img" aria-label="GitHub stats for Beluga00x">
+<title>GitHub stats for Beluga00x</title>
+<desc>Total contributions, current and longest streak, commits by hour, and top languages by repository and commit.</desc>
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'; font-variant-numeric: tabular-nums; }
+
+/* Page Load Card Fade In */
+.card-fade { animation: cardFadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+@keyframes cardFadeIn {
+  0% { opacity: 0; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Page Load Number Rolls */
+.roll-d1 { animation: roll_d1 1.40s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.roll-d2 { animation: roll_d2 1.55s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.roll-d3 { animation: roll_d3 1.70s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.roll-sd1 { animation: roll_sd1 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.roll-sd2 { animation: roll_sd2 1.55s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.roll-ld1 { animation: roll_ld1 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.roll-ld2 { animation: roll_ld2 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+@keyframes roll_d1 { 0% { transform: translateY(0px); } 100% { transform: translateY(-1108.8px); } }
+@keyframes roll_d2 { 0% { transform: translateY(0px); } 100% { transform: translateY(-1310.4px); } }
+@keyframes roll_d3 { 0% { transform: translateY(0px); } 100% { transform: translateY(-1612.8px); } }
+@keyframes roll_sd1 { 0% { transform: translateY(0px); } 100% { transform: translateY(-644.0px); } }
+@keyframes roll_sd2 { 0% { transform: translateY(0px); } 100% { transform: translateY(-837.2px); } }
+@keyframes roll_ld1 { 0% { transform: translateY(0px); } 100% { transform: translateY(-1008.0px); } }
+@keyframes roll_ld2 { 0% { transform: translateY(0px); } 100% { transform: translateY(-1310.4px); } }
+
+/* Streak Gauge Ring Draw */
+.ring-draw {
+  stroke-dasharray: 389.56;
+  stroke-dashoffset: 389.56;
+  animation: drawRing 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes drawRing {
+  0% { stroke-dashoffset: 389.56; }
+  100% { stroke-dashoffset: 0; }
+}
+.dot-fade { animation: dotFadeIn 0.4s ease 1.2s forwards; opacity: 0; }
+@keyframes dotFadeIn { 0% { opacity: 0; } 100% { opacity: 1; } }
+
+/* Commit Hour Bars Waterfall Growth */
+.b-bar {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: barGrow 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes barGrow {
+  0% { transform: scaleY(0); }
+  100% { transform: scaleY(1); }
+}
+
+/* Donut Chart Segment Sweeps */
+.seg-r1 { animation: draw_r1 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.2s; stroke-dasharray: 0 439.82; }
+.seg-r2 { animation: draw_r2 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.2s; stroke-dasharray: 0 439.82; }
+.seg-r3 { animation: draw_r3 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.2s; stroke-dasharray: 0 439.82; }
+.seg-c1 { animation: draw_c1 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.2s; stroke-dasharray: 0 439.82; }
+.seg-c2 { animation: draw_c2 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.2s; stroke-dasharray: 0 439.82; }
+.seg-c3 { animation: draw_c3 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.2s; stroke-dasharray: 0 439.82; }
+@keyframes draw_r1 { 0% { stroke-dasharray: 0 439.82; } 100% { stroke-dasharray: 149.54 439.82; } }
+@keyframes draw_r2 { 0% { stroke-dasharray: 0 439.82; } 100% { stroke-dasharray: 145.14 439.82; } }
+@keyframes draw_r3 { 0% { stroke-dasharray: 0 439.82; } 100% { stroke-dasharray: 145.14 439.82; } }
+@keyframes draw_c1 { 0% { stroke-dasharray: 0 439.82; } 100% { stroke-dasharray: 219.91 439.82; } }
+@keyframes draw_c2 { 0% { stroke-dasharray: 0 439.82; } 100% { stroke-dasharray: 140.74 439.82; } }
+@keyframes draw_c3 { 0% { stroke-dasharray: 0 439.82; } 100% { stroke-dasharray: 79.17 439.82; } }
+
+.fade-in-text { animation: textFadeIn 0.6s ease forwards 0.7s; opacity: 0; }
+@keyframes textFadeIn { 0% { opacity: 0; } 100% { opacity: 1; } }
+
+/* Subtle Living Radar Sweeps and Glows */
+@keyframes radarSweep { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.radar-spin-left { transform-origin: 450px 658px; animation: radarSweep 14s linear infinite; }
+.radar-spin-right { transform-origin: 1020px 658px; animation: radarSweep 14s linear infinite; }
+
+@keyframes peakBoxPulse {
+  0%, 100% { fill-opacity: 0.08; stroke-opacity: 0.25; }
+  50% { fill-opacity: 0.15; stroke-opacity: 0.55; }
+}
+.peak-glow { animation: peakBoxPulse 3s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; }
+}
+</style>
+
+<defs>
+  <linearGradient id="numfill" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFFFFF"/>
+    <stop offset="1" stop-color="#CBD5E1"/>
+  </linearGradient>
+  <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#5EEAD4"/>
+    <stop offset="0.55" stop-color="#818CF8"/>
+    <stop offset="1" stop-color="#C084FC"/>
+  </linearGradient>
+  <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#818CF8"/>
+    <stop offset="1" stop-color="#4338CA" stop-opacity="0.8"/>
+  </linearGradient>
+  <linearGradient id="barPeak" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#5EEAD4"/>
+    <stop offset="1" stop-color="#6366F1"/>
+  </linearGradient>
+  <linearGradient id="tileEdge" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#7C5CFF" stop-opacity="0.6"/>
+    <stop offset="0.5" stop-color="#22D3EE" stop-opacity="0.35"/>
+    <stop offset="1" stop-color="#7C5CFF" stop-opacity="0.5"/>
+  </linearGradient>
+  <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="3" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+
+  <!-- ClipPaths for Rolling Digits -->
+  <clipPath id="c_tot"><rect x="58.0" y="146.0" width="143.0" height="84.0"/></clipPath>
+  <clipPath id="c_str"><rect x="439.0" y="156.0" width="66.0" height="52.0"/></clipPath>
+  <clipPath id="c_lng"><rect x="884.0" y="146.0" width="98.0" height="84.0"/></clipPath>
+</defs>
+
+<rect width="1200" height="790" fill="none"/>
+
+<g id="content" opacity="1">
+  <text x="40" y="54" font-size="24" font-weight="700" fill="#F0F6FC" letter-spacing="-0.4">GitHub stats</text>
+
+  <!-- Top Card 1: Total Contributions -->
+  <rect class="card-fade" x="40" y="84" width="300" height="190" rx="16" fill="#161b22" fill-opacity="0.55" stroke="#30363d" stroke-width="1"/>
+  <text x="68" y="126" font-size="15" font-weight="600" fill="#8B949E">Total contributions</text>
+  <g clip-path="url(#c_tot)">
+    <g class="roll-d1" style="transform:translateY(-1108.8px)">
+      <text x="90.5" y="218.0" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">0</text>
+<text x="90.5" y="318.8" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">1</text>
+<text x="90.5" y="419.6" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">2</text>
+<text x="90.5" y="520.4" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">3</text>
+<text x="90.5" y="621.2" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">4</text>
+<text x="90.5" y="722.0" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">5</text>
+<text x="90.5" y="822.8" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">6</text>
+<text x="90.5" y="923.6" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">7</text>
+<text x="90.5" y="1024.4" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">8</text>
+<text x="90.5" y="1125.2" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">9</text>
+<text x="90.5" y="1226.0" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">0</text>
+<text x="90.5" y="1326.8" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">1</text>
+<text x="90.5" y="1427.6" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">2</text>
+<text x="90.5" y="1528.4" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">3</text>
+<text x="90.5" y="1629.2" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">4</text>
+<text x="90.5" y="1730.0" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">5</text>
+<text x="90.5" y="1830.8" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">6</text>
+<text x="90.5" y="1931.6" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">7</text>
+<text x="90.5" y="2032.4" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">8</text>
+<text x="90.5" y="2133.2" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">9</text>
+    </g>
+<g class="roll-d2" style="transform:translateY(-1310.4px)">
+      <text x="135.5" y="218.0" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">0</text>
+<text x="135.5" y="318.8" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">1</text>
+<text x="135.5" y="419.6" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">2</text>
+<text x="135.5" y="520.4" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">3</text>
+<text x="135.5" y="621.2" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">4</text>
+<text x="135.5" y="722.0" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">5</text>
+<text x="135.5" y="822.8" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">6</text>
+<text x="135.5" y="923.6" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">7</text>
+<text x="135.5" y="1024.4" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">8</text>
+<text x="135.5" y="1125.2" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">9</text>
+<text x="135.5" y="1226.0" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">0</text>
+<text x="135.5" y="1326.8" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">1</text>
+<text x="135.5" y="1427.6" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">2</text>
+<text x="135.5" y="1528.4" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">3</text>
+<text x="135.5" y="1629.2" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">4</text>
+<text x="135.5" y="1730.0" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">5</text>
+<text x="135.5" y="1830.8" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">6</text>
+<text x="135.5" y="1931.6" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">7</text>
+<text x="135.5" y="2032.4" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">8</text>
+<text x="135.5" y="2133.2" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">9</text>
+    </g>
+<g class="roll-d3" style="transform:translateY(-1612.8px)">
+      <text x="180.5" y="218.0" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">0</text>
+<text x="180.5" y="318.8" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">1</text>
+<text x="180.5" y="419.6" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">2</text>
+<text x="180.5" y="520.4" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">3</text>
+<text x="180.5" y="621.2" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">4</text>
+<text x="180.5" y="722.0" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">5</text>
+<text x="180.5" y="822.8" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">6</text>
+<text x="180.5" y="923.6" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">7</text>
+<text x="180.5" y="1024.4" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">8</text>
+<text x="180.5" y="1125.2" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">9</text>
+<text x="180.5" y="1226.0" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">0</text>
+<text x="180.5" y="1326.8" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">1</text>
+<text x="180.5" y="1427.6" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">2</text>
+<text x="180.5" y="1528.4" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">3</text>
+<text x="180.5" y="1629.2" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">4</text>
+<text x="180.5" y="1730.0" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">5</text>
+<text x="180.5" y="1830.8" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">6</text>
+<text x="180.5" y="1931.6" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">7</text>
+<text x="180.5" y="2032.4" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">8</text>
+<text x="180.5" y="2133.2" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">9</text>
+    </g>
+  </g>
+  <text class="fade-in-text" x="68" y="248" font-size="13" font-weight="600" fill="#5EEAD4">Dec 24, 2022 - Present</text>
+
+  <!-- Top Card 2: Current Streak (Center Gauge) -->
+  <rect class="card-fade" x="360" y="84" width="480" height="190" rx="16" fill="#161b22" fill-opacity="0.55" stroke="url(#tileEdge)" stroke-width="1.4"/>
+  <circle cx="472" cy="179" r="62" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="10"/>
+  <circle class="ring-draw" cx="472" cy="179" r="62" fill="none" stroke="url(#ring)" stroke-width="10" stroke-linecap="round" stroke-dashoffset="0" transform="rotate(-90 472 179)" filter="url(#glow)"/>
+  <circle class="dot-fade" r="4" fill="#FFFFFF" filter="url(#glow)">
+    <animateMotion dur="5s" repeatCount="indefinite" path="M 472,117 A 62,62 0 1,1 471.99,117"/>
+  </circle>
+
+  <g clip-path="url(#c_str)">
+    <g class="roll-sd1" style="transform:translateY(-644.0px)">
+      <text x="457.5" y="194.0" text-anchor="middle" font-size="42" font-weight="800" fill="url(#numfill)">0</text>
+<text x="457.5" y="258.4" text-anchor="middle" font-size="42" font-weight="800" fill="url(#numfill)">1</text>
+<text x="457.5" y="322.8" text-anchor="middle" font-size="42" font-weight="800" fill="url(#numfill)">2</text>
+<text x="457.5" y="387.2" text-anchor="middle" font-size="42" font-weight="800" fill="url(#numfill)">3</text>
+<text x="457.5" y="451.6" text-anchor="middle" font-size="42" font-weight="800" fill="url(#numfill)">4</text>
+<text x="457.5" y="516.0" text-anchor="middle" font-size="42" font-weight="800" fill="url(#numfill)">5</text>
+<text x="457.5" y="580.4" text-anchor="middle" font-size="42" font-weight="800" fill="url(#numfill)">6</text>
+<text x="457.5" y="644.8" text-anchor="middle" font-size="42" font-weight="800" fill="url(#numfill)">7</text>
+<text x="457.5" y="709.2" text-anchor="middle" font-size="42" font-weight="800" fill="url(#numfill)">8</text>
+<text x="457.5" y="773.6" text-anchor="middle" font-size="42" font-weight="800" fill="url(#numfill)">9</text>
+<text x="457.5" y="838.0" text-anchor="middle" font-size="42" font-weight="800" fill="url(#numfill)">0</text>
+<text x="457.5" y="902.4" text-anchor="middle" font-size="42" font-weight="800" fill="url(#numfill)">1</text>
+<text x="457.5" y="966.8" text-anchor="middle" font-size="42" font-weight="800" fill="url(#numfill)">2</text>
+<text x="457.5" y="1031.2" text-anchor="middle" font-size="42" font-weight="800" fill="url(#numfill)">3</text>
+<text x="457.5" y="1095.6" text-anchor="middle" font-size="42" font-weight="800" fill="url(#numfill)">4</text>
+<text x="457.5" y="1160.0" text-anchor="middle" font-size="42" font-weight="800" fill="url(#numfill)">5</text>
+<text x="457.5" y="1224.4" text-anchor="middle" font-size="42" font-weight="800" fill="url(#numfill)">6</text>
+<text x="457.5" y="1288.8" text-anchor="middle" font-size="42" font-weight="800" fill="url(#numfill)">7</text>
+<text x="457.5" y="1353.2" text-anchor="middle" font-size="42" font-weight="800" fill="url(#numfill)">8</text>
+<text x="457.5" y="1417.6" text-anchor="middle" font-size="42" font-weight="800" fill="url(#numfill)">9</text>
+    </g>
+    <g class="roll-sd2" style="transform:translateY(-837.2px)">
+      <text x="486.5" y="194.0" text-anchor="middle" font-size="42" font-weight="800" fill="url(#numfill)">0</text>
+<text x="486.5" y="258.4" text-anchor="middle" font-size="42" font-weight="800" fill="url(#numfill)">1</text>
+<text x="486.5" y="322.8" text-anchor="middle" font-size="42" font-weight="800" fill="url(#numfill)">2</text>
+<text x="486.5" y="387.2" text-anchor="middle" font-size="42" font-weight="800" fill="url(#numfill)">3</text>
+<text x="486.5" y="451.6" text-anchor="middle" font-size="42" font-weight="800" fill="url(#numfill)">4</text>
+<text x="486.5" y="516.0" text-anchor="middle" font-size="42" font-weight="800" fill="url(#numfill)">5</text>
+<text x="486.5" y="580.4" text-anchor="middle" font-size="42" font-weight="800" fill="url(#numfill)">6</text>
+<text x="486.5" y="644.8" text-anchor="middle" font-size="42" font-weight="800" fill="url(#numfill)">7</text>
+<text x="486.5" y="709.2" text-anchor="middle" font-size="42" font-weight="800" fill="url(#numfill)">8</text>
+<text x="486.5" y="773.6" text-anchor="middle" font-size="42" font-weight="800" fill="url(#numfill)">9</text>
+<text x="486.5" y="838.0" text-anchor="middle" font-size="42" font-weight="800" fill="url(#numfill)">0</text>
+<text x="486.5" y="902.4" text-anchor="middle" font-size="42" font-weight="800" fill="url(#numfill)">1</text>
+<text x="486.5" y="966.8" text-anchor="middle" font-size="42" font-weight="800" fill="url(#numfill)">2</text>
+<text x="486.5" y="1031.2" text-anchor="middle" font-size="42" font-weight="800" fill="url(#numfill)">3</text>
+<text x="486.5" y="1095.6" text-anchor="middle" font-size="42" font-weight="800" fill="url(#numfill)">4</text>
+<text x="486.5" y="1160.0" text-anchor="middle" font-size="42" font-weight="800" fill="url(#numfill)">5</text>
+<text x="486.5" y="1224.4" text-anchor="middle" font-size="42" font-weight="800" fill="url(#numfill)">6</text>
+<text x="486.5" y="1288.8" text-anchor="middle" font-size="42" font-weight="800" fill="url(#numfill)">7</text>
+<text x="486.5" y="1353.2" text-anchor="middle" font-size="42" font-weight="800" fill="url(#numfill)">8</text>
+<text x="486.5" y="1417.6" text-anchor="middle" font-size="42" font-weight="800" fill="url(#numfill)">9</text>
+    </g>
+  </g>
+  <text x="472" y="217" text-anchor="middle" font-size="12" font-weight="600" fill="#8B949E">days</text>
+  <text x="574" y="162" font-size="19" font-weight="700" fill="#F0F6FC">Current streak</text>
+  <text class="fade-in-text" x="574" y="188" font-size="14" fill="#5EEAD4" font-weight="600">Dec 6 to Dec 8</text>
+  <text class="fade-in-text" x="574" y="216" font-size="13" fill="#8B949E">Matches the longest streak</text>
+
+  <!-- Top Card 3: Longest Streak -->
+  <rect class="card-fade" x="860" y="84" width="300" height="190" rx="16" fill="#161b22" fill-opacity="0.55" stroke="#30363d" stroke-width="1"/>
+  <text x="888" y="126" font-size="15" font-weight="600" fill="#8B949E">Longest streak</text>
+  <g clip-path="url(#c_lng)">
+    <g class="roll-ld1" style="transform:translateY(-1008.0px)">
+      <text x="910.5" y="218.0" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">0</text>
+<text x="910.5" y="318.8" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">1</text>
+<text x="910.5" y="419.6" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">2</text>
+<text x="910.5" y="520.4" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">3</text>
+<text x="910.5" y="621.2" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">4</text>
+<text x="910.5" y="722.0" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">5</text>
+<text x="910.5" y="822.8" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">6</text>
+<text x="910.5" y="923.6" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">7</text>
+<text x="910.5" y="1024.4" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">8</text>
+<text x="910.5" y="1125.2" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">9</text>
+<text x="910.5" y="1226.0" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">0</text>
+<text x="910.5" y="1326.8" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">1</text>
+<text x="910.5" y="1427.6" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">2</text>
+<text x="910.5" y="1528.4" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">3</text>
+<text x="910.5" y="1629.2" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">4</text>
+<text x="910.5" y="1730.0" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">5</text>
+<text x="910.5" y="1830.8" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">6</text>
+<text x="910.5" y="1931.6" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">7</text>
+<text x="910.5" y="2032.4" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">8</text>
+<text x="910.5" y="2133.2" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">9</text>
+    </g>
+    <g class="roll-ld2" style="transform:translateY(-1310.4px)">
+      <text x="955.5" y="218.0" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">0</text>
+<text x="955.5" y="318.8" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">1</text>
+<text x="955.5" y="419.6" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">2</text>
+<text x="955.5" y="520.4" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">3</text>
+<text x="955.5" y="621.2" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">4</text>
+<text x="955.5" y="722.0" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">5</text>
+<text x="955.5" y="822.8" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">6</text>
+<text x="955.5" y="923.6" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">7</text>
+<text x="955.5" y="1024.4" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">8</text>
+<text x="955.5" y="1125.2" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">9</text>
+<text x="955.5" y="1226.0" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">0</text>
+<text x="955.5" y="1326.8" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">1</text>
+<text x="955.5" y="1427.6" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">2</text>
+<text x="955.5" y="1528.4" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">3</text>
+<text x="955.5" y="1629.2" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">4</text>
+<text x="955.5" y="1730.0" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">5</text>
+<text x="955.5" y="1830.8" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">6</text>
+<text x="955.5" y="1931.6" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">7</text>
+<text x="955.5" y="2032.4" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">8</text>
+<text x="955.5" y="2133.2" text-anchor="middle" font-size="72" font-weight="800" fill="url(#numfill)">9</text>
+    </g>
+  </g>
+  <text x="982" y="208" font-size="20" font-weight="600" fill="#8B949E">days</text>
+  <text class="fade-in-text" x="888" y="248" font-size="13" font-weight="600" fill="#5EEAD4">Jun 28 to Jun 30</text>
+
+  <!-- Middle Card: Commits by Hour -->
+  <rect class="card-fade" x="40" y="294" width="1120" height="200" rx="16" fill="#161b22" fill-opacity="0.55" stroke="#30363d" stroke-width="1"/>
+  <text x="68" y="328" font-size="17" font-weight="700" fill="#F0F6FC">Commits by hour</text>
+  <text x="1132" y="328" text-anchor="end" font-size="13" fill="#8B949E">56 commits • Peak 12:00 • UTC+5:30</text>
+
+  <line x1="100" y1="464.0" x2="1132" y2="464.0" stroke="#FFFFFF" stroke-opacity="0.14"/>
+  <text x="90" y="468.0" text-anchor="end" font-size="11" fill="#8B949E">0</text>
+  <line x1="100" y1="434.0" x2="1132" y2="434.0" stroke="#FFFFFF" stroke-opacity="0.05"/>
+  <text x="90" y="438.0" text-anchor="end" font-size="11" fill="#8B949E">4</text>
+  <line x1="100" y1="404.0" x2="1132" y2="404.0" stroke="#FFFFFF" stroke-opacity="0.05"/>
+  <text x="90" y="408.0" text-anchor="end" font-size="11" fill="#8B949E">8</text>
+  <line x1="100" y1="374.0" x2="1132" y2="374.0" stroke="#FFFFFF" stroke-opacity="0.05"/>
+  <text x="90" y="378.0" text-anchor="end" font-size="11" fill="#8B949E">12</text>
+
+  <!-- Peak Hours Highlight -->
+  <g>
+    <rect class="peak-glow" x="577.8" y="342" width="252.2" height="122.0" rx="10" fill="#5EEAD4" stroke="#5EEAD4" stroke-width="1"/>
+    <text x="703.9" y="358" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5EEAD4">Peak hours (11:00–16:59)</text>
+  </g>
+
+  <!-- Hourly Bars (00 to 23) -->
+  <rect class="b-bar" style="animation-delay:0.12s" x="112.4" y="434.0" width="26" height="30.0" rx="5" fill="url(#bar)"><title>00:00 - 4 commits</title></rect>
+  <rect class="b-bar" style="animation-delay:0.155s" x="155.2" y="460.0" width="26" height="4.0" rx="5" fill="url(#bar)"><title>01:00 - 0 commits</title></rect>
+  <rect class="b-bar" style="animation-delay:0.19s" x="198.1" y="460.0" width="26" height="4.0" rx="5" fill="url(#bar)"><title>02:00 - 0 commits</title></rect>
+  <rect class="b-bar" style="animation-delay:0.225s" x="241.0" y="411.5" width="26" height="52.5" rx="5" fill="url(#bar)"><title>03:00 - 7 commits</title></rect>
+  <rect class="b-bar" style="animation-delay:0.26s" x="283.8" y="460.0" width="26" height="4.0" rx="5" fill="url(#bar)"><title>04:00 - 0 commits</title></rect>
+  <rect class="b-bar" style="animation-delay:0.295s" x="326.6" y="460.0" width="26" height="4.0" rx="5" fill="url(#bar)"><title>05:00 - 0 commits</title></rect>
+  <rect class="b-bar" style="animation-delay:0.33s" x="369.5" y="460.0" width="26" height="4.0" rx="5" fill="url(#bar)"><title>06:00 - 0 commits</title></rect>
+  <rect class="b-bar" style="animation-delay:0.365s" x="412.4" y="460.0" width="26" height="4.0" rx="5" fill="url(#bar)"><title>07:00 - 0 commits</title></rect>
+  <rect class="b-bar" style="animation-delay:0.4s" x="455.2" y="460.0" width="26" height="4.0" rx="5" fill="url(#bar)"><title>08:00 - 0 commits</title></rect>
+  <rect class="b-bar" style="animation-delay:0.435s" x="498.1" y="460.0" width="26" height="4.0" rx="5" fill="url(#bar)"><title>09:00 - 0 commits</title></rect>
+  <rect class="b-bar" style="animation-delay:0.47s" x="540.9" y="460.0" width="26" height="4.0" rx="5" fill="url(#bar)"><title>10:00 - 0 commits</title></rect>
+  <rect class="b-bar" style="animation-delay:0.505s" x="583.8" y="460.0" width="26" height="4.0" rx="5" fill="url(#barPeak)"><title>11:00 - 0 commits</title></rect>
+  <rect class="b-bar" style="animation-delay:0.54s" x="626.6" y="389.0" width="26" height="75.0" rx="5" fill="url(#barPeak)"><title>12:00 - 10 commits</title></rect>
+  <rect class="b-bar" style="animation-delay:0.575s" x="669.5" y="396.5" width="26" height="67.5" rx="5" fill="url(#barPeak)"><title>13:00 - 9 commits</title></rect>
+  <rect class="b-bar" style="animation-delay:0.61s" x="712.3" y="460.0" width="26" height="4.0" rx="5" fill="url(#barPeak)"><title>14:00 - 0 commits</title></rect>
+  <rect class="b-bar" style="animation-delay:0.645s" x="755.1" y="449.0" width="26" height="15.0" rx="5" fill="url(#barPeak)"><title>15:00 - 2 commits</title></rect>
+  <rect class="b-bar" style="animation-delay:0.68s" x="798.0" y="426.5" width="26" height="37.5" rx="5" fill="url(#barPeak)"><title>16:00 - 5 commits</title></rect>
+  <rect class="b-bar" style="animation-delay:0.715s" x="840.9" y="460.0" width="26" height="4.0" rx="5" fill="url(#bar)"><title>17:00 - 0 commits</title></rect>
+  <rect class="b-bar" style="animation-delay:0.75s" x="883.7" y="441.5" width="26" height="22.5" rx="5" fill="url(#bar)"><title>18:00 - 3 commits</title></rect>
+  <rect class="b-bar" style="animation-delay:0.785s" x="926.5" y="456.5" width="26" height="7.5" rx="5" fill="url(#bar)"><title>19:00 - 1 commits</title></rect>
+  <rect class="b-bar" style="animation-delay:0.82s" x="969.4" y="460.0" width="26" height="4.0" rx="5" fill="url(#bar)"><title>20:00 - 0 commits</title></rect>
+  <rect class="b-bar" style="animation-delay:0.855s" x="1012.2" y="396.5" width="26" height="67.5" rx="5" fill="url(#bar)"><title>21:00 - 9 commits</title></rect>
+  <rect class="b-bar" style="animation-delay:0.89s" x="1055.1" y="449.0" width="26" height="15.0" rx="5" fill="url(#bar)"><title>22:00 - 2 commits</title></rect>
+  <rect class="b-bar" style="animation-delay:0.925s" x="1098.0" y="434.0" width="26" height="30.0" rx="5" fill="url(#bar)"><title>23:00 - 4 commits</title></rect>
+  <text class="fade-in-text" x="125.4" y="429.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#8B949E">4</text>
+  <text class="fade-in-text" x="254.0" y="406.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#8B949E">7</text>
+  <text class="fade-in-text" x="639.6" y="384.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#5EEAD4">10</text>
+  <text class="fade-in-text" x="682.5" y="391.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#8B949E">9</text>
+  <text class="fade-in-text" x="768.1" y="444.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#8B949E">2</text>
+  <text class="fade-in-text" x="811.0" y="421.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#8B949E">5</text>
+  <text class="fade-in-text" x="896.7" y="436.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#8B949E">3</text>
+  <text class="fade-in-text" x="939.5" y="451.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#8B949E">1</text>
+  <text class="fade-in-text" x="1025.2" y="391.5" text-anchor="middle" font-size="9.5" font-weight="600" fill="#8B949E">9</text>
+  <text class="fade-in-text" x="1068.1" y="444.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#8B949E">2</text>
+  <text class="fade-in-text" x="1111.0" y="429.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#8B949E">4</text>
+
+  <!-- Hourly Labels -->
+  <text x="125.4" y="482" text-anchor="middle" font-size="11" fill="#8B949E">00</text>
+  <text x="211.1" y="482" text-anchor="middle" font-size="11" fill="#8B949E">02</text>
+  <text x="296.8" y="482" text-anchor="middle" font-size="11" fill="#8B949E">04</text>
+  <text x="382.5" y="482" text-anchor="middle" font-size="11" fill="#8B949E">06</text>
+  <text x="468.2" y="482" text-anchor="middle" font-size="11" fill="#8B949E">08</text>
+  <text x="553.9" y="482" text-anchor="middle" font-size="11" fill="#8B949E">10</text>
+  <text x="639.6" y="482" text-anchor="middle" font-size="11" fill="#8B949E">12</text>
+  <text x="725.3" y="482" text-anchor="middle" font-size="11" fill="#8B949E">14</text>
+  <text x="811.0" y="482" text-anchor="middle" font-size="11" fill="#8B949E">16</text>
+  <text x="896.7" y="482" text-anchor="middle" font-size="11" fill="#8B949E">18</text>
+  <text x="982.4" y="482" text-anchor="middle" font-size="11" fill="#8B949E">20</text>
+  <text x="1068.1" y="482" text-anchor="middle" font-size="11" fill="#8B949E">22</text>
+
+  <!-- Bottom Card Left: Top Languages by Repository -->
+  <rect class="card-fade" x="40" y="514" width="550" height="250" rx="16" fill="#161b22" fill-opacity="0.55" stroke="#30363d" stroke-width="1"/>
+  <text x="68" y="552" font-size="17" font-weight="700" fill="#F0F6FC">Top languages by repository</text>
+  <circle cx="74" cy="602" r="5" fill="#DEA584"/>
+  <text x="92" y="607" font-size="14" fill="#F0F6FC">Rust</text>
+  <text x="302" y="607" text-anchor="end" font-size="14" font-weight="600" fill="#8B949E">34%</text>
+  <circle cx="74" cy="638" r="5" fill="#F1E05A"/>
+  <text x="92" y="643" font-size="14" fill="#F0F6FC">JavaScript</text>
+  <text x="302" y="643" text-anchor="end" font-size="14" font-weight="600" fill="#8B949E">33%</text>
+  <circle cx="74" cy="674" r="5" fill="#2DD4BF"/>
+  <text x="92" y="679" font-size="14" fill="#F0F6FC">Other</text>
+  <text x="302" y="679" text-anchor="end" font-size="14" font-weight="600" fill="#8B949E">33%</text>
+  <circle cx="450" cy="658" r="70" fill="none" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="26"/>
+  <circle class="seg-r1" cx="450" cy="658" r="70" fill="none" stroke="#DEA584" stroke-width="26" stroke-dasharray="149.54 439.82" stroke-dashoffset="-1.50" transform="rotate(-90 450 658)"/>
+  <circle class="seg-r2" cx="450" cy="658" r="70" fill="none" stroke="#F1E05A" stroke-width="26" stroke-dasharray="145.14 439.82" stroke-dashoffset="-151.04" transform="rotate(-90 450 658)"/>
+  <circle class="seg-r3" cx="450" cy="658" r="70" fill="none" stroke="#2DD4BF" stroke-width="26" stroke-dasharray="145.14 439.82" stroke-dashoffset="-296.18" transform="rotate(-90 450 658)"/>
+  <circle class="radar-spin-left" cx="450" cy="658" r="86" fill="none" stroke="#4F8EF7" stroke-width="1.5" stroke-dasharray="12 60 20 80" stroke-opacity="0.4"/>
+  <g class="fade-in-text">
+    <text x="450" y="662" text-anchor="middle" font-size="24" font-weight="800" fill="url(#numfill)">34%</text>
+    <text x="450" y="680" text-anchor="middle" font-size="12" fill="#8B949E">Rust</text>
+  </g>
+
+  <!-- Bottom Card Right: Top Languages by Commit -->
+  <rect class="card-fade" x="610" y="514" width="550" height="250" rx="16" fill="#161b22" fill-opacity="0.55" stroke="#30363d" stroke-width="1"/>
+  <text x="638" y="552" font-size="17" font-weight="700" fill="#F0F6FC">Top languages by commit</text>
+  <circle cx="644" cy="602" r="5" fill="#F1E05A"/>
+  <text x="662" y="607" font-size="14" fill="#F0F6FC">JavaScript</text>
+  <text x="872" y="607" text-anchor="end" font-size="14" font-weight="600" fill="#8B949E">50%</text>
+  <circle cx="644" cy="638" r="5" fill="#DEA584"/>
+  <text x="662" y="643" font-size="14" fill="#F0F6FC">Rust</text>
+  <text x="872" y="643" text-anchor="end" font-size="14" font-weight="600" fill="#8B949E">32%</text>
+  <circle cx="644" cy="674" r="5" fill="#2DD4BF"/>
+  <text x="662" y="679" font-size="14" fill="#F0F6FC">Other</text>
+  <text x="872" y="679" text-anchor="end" font-size="14" font-weight="600" fill="#8B949E">18%</text>
+  <circle cx="1020" cy="658" r="70" fill="none" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="26"/>
+  <circle class="seg-c1" cx="1020" cy="658" r="70" fill="none" stroke="#F1E05A" stroke-width="26" stroke-dasharray="219.91 439.82" stroke-dashoffset="-1.50" transform="rotate(-90 1020 658)"/>
+  <circle class="seg-c2" cx="1020" cy="658" r="70" fill="none" stroke="#DEA584" stroke-width="26" stroke-dasharray="140.74 439.82" stroke-dashoffset="-221.41" transform="rotate(-90 1020 658)"/>
+  <circle class="seg-c3" cx="1020" cy="658" r="70" fill="none" stroke="#2DD4BF" stroke-width="26" stroke-dasharray="79.17 439.82" stroke-dashoffset="-362.15" transform="rotate(-90 1020 658)"/>
+  <circle class="radar-spin-right" cx="1020" cy="658" r="86" fill="none" stroke="#5EEAD4" stroke-width="1.5" stroke-dasharray="15 50 30 70" stroke-opacity="0.4"/>
+  <g class="fade-in-text">
+    <text x="1020" y="662" text-anchor="middle" font-size="24" font-weight="800" fill="url(#numfill)">50%</text>
+    <text x="1020" y="680" text-anchor="middle" font-size="12" fill="#8B949E">JavaScript</text>
+  </g>
+</g>
+</svg>
