@@ -84,7 +84,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/github-stats-dashboard.svg?v=2" width="100%" alt="Beluga00x GitHub Stats Telemetry Dashboard" />
+  <img src="assets/github-stats-dashboard.svg?v=3" width="100%" alt="Beluga00x GitHub Stats Telemetry Dashboard" />
 </p>
 
 ---

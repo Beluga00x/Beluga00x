@@ -300,46 +300,74 @@ def fetch_data():
     }
 
 
-def build_donut_section(items, prefix, cx, cy, legend_x, pct_x):
-    """Generate legend rows, donut ring segments, CSS keyframes, and center percentage."""
-    circumference = 2.0 * math.pi * 70.0  # 439.823
+def build_language_matrix(items, prefix, x_left, y_top, panel_w):
+    """Build a segmented proportion bar + animated horizontal progress meters."""
+    inner_w = panel_w - 56
+    seg_x = x_left + 28
+    seg_y = y_top + 56
+    clip_id = f"segclip_{prefix}"
+
+    segments = []
+    cur_x = seg_x
+    for idx, (name, pct, color) in enumerate(items):
+        seg_w = (pct / 100.0) * inner_w
+        if idx == len(items) - 1:
+            seg_w = (seg_x + inner_w) - cur_x
+        segments.append(
+            f'<rect x="{cur_x:.1f}" y="{seg_y}" width="{max(seg_w, 2.0):.1f}" height="12" fill="{color}"/>'
+        )
+        cur_x += seg_w
+
+    rows = []
     css_rules = []
     kf_rules = []
-    legend_rows = []
-    circles = []
-
-    offset = -1.50
+    bar_max_w = inner_w - 170
     for idx, (name, pct, color) in enumerate(items, start=1):
-        y_dot = 602 + (idx - 1) * 36
-        y_txt = 607 + (idx - 1) * 36
-        legend_rows.append(
-            f'<circle cx="{legend_x}" cy="{y_dot}" r="5" fill="{color}"/>\n'
-            f'  <text x="{legend_x + 18}" y="{y_txt}" font-size="14" fill="#F0F6FC">{name}</text>\n'
-            f'  <text x="{pct_x}" y="{y_txt}" text-anchor="end" font-size="14" font-weight="600" fill="#8B949E">{pct}%</text>'
-        )
-        arc = (pct / 100.0) * circumference
-        cls_name = f"seg-{prefix}{idx}"
-        kf_name = f"draw_{prefix}{idx}"
+        ry = y_top + 98 + (idx - 1) * 36
+        bw = max((pct / 100.0) * bar_max_w, 6.0)
+        cls_name = f"langbar-{prefix}{idx}"
+        kf_name = f"grow_{prefix}{idx}"
         css_rules.append(
-            f".{cls_name} {{ animation: {kf_name} 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.2s; stroke-dasharray: 0 {circumference:.2f}; }}"
+            f".{cls_name} {{ animation: {kf_name} 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards; }}"
         )
         kf_rules.append(
-            f"@keyframes {kf_name} {{ 0% {{ stroke-dasharray: 0 {circumference:.2f}; }} 100% {{ stroke-dasharray: {arc:.2f} {circumference:.2f}; }} }}"
+            f"@keyframes {kf_name} {{ 0% {{ width: 0px; }} 100% {{ width: {bw:.1f}px; }} }}"
         )
-        circles.append(
-            f'<circle class="{cls_name}" cx="{cx}" cy="{cy}" r="70" fill="none" stroke="{color}" stroke-width="26" '
-            f'stroke-dasharray="{arc:.2f} {circumference:.2f}" stroke-dashoffset="{offset:.2f}" transform="rotate(-90 {cx} {cy})"/>'
+        rows.append(
+            f'<circle cx="{seg_x + 6}" cy="{ry - 4}" r="4.5" fill="{color}"/>\n'
+            f'  <text x="{seg_x + 20}" y="{ry}" font-size="13.5" font-weight="600" fill="#E2E8F0">{name}</text>\n'
+            f'  <rect x="{seg_x + 122}" y="{ry - 10}" width="{bar_max_w:.1f}" height="9" rx="4.5" fill="#131B2E"/>\n'
+            f'  <rect class="{cls_name}" x="{seg_x + 122}" y="{ry - 10}" width="{bw:.1f}" height="9" rx="4.5" fill="{color}"/>\n'
+            f'  <text x="{seg_x + inner_w}" y="{ry}" text-anchor="end" font-size="13" font-weight="700" fill="{color}">{pct}%</text>'
         )
-        offset -= arc
 
-    top_name, top_pct, _ = items[0]
-    center_label = (
-        f'<g class="fade-in-text">\n'
-        f'    <text x="{cx}" y="{cy + 4}" text-anchor="middle" font-size="24" font-weight="800" fill="url(#numfill)">{top_pct}%</text>\n'
-        f'    <text x="{cx}" y="{cy + 22}" text-anchor="middle" font-size="12" fill="#8B949E">{top_name}</text>\n'
-        f'  </g>'
+    seg_markup = (
+        f'<clipPath id="{clip_id}"><rect x="{seg_x}" y="{seg_y}" width="{inner_w}" height="12" rx="6"/></clipPath>\n'
+        f'  <g clip-path="url(#{clip_id})">\n    ' + "\n    ".join(segments) + "\n  </g>"
     )
-    return "\n  ".join(legend_rows), "\n  ".join(circles), "\n".join(css_rules), "\n".join(kf_rules), center_label
+    return seg_markup, "\n  ".join(rows), "\n".join(css_rules), "\n".join(kf_rules)
+
+
+def build_smooth_waveform(points, y_base):
+    """Build smooth quadratic midpoint Bezier stroke path and closed area path."""
+    if not points:
+        return "", ""
+    if len(points) == 1:
+        x, y = points[0]
+        return f"M {x:.1f},{y:.1f}", f"M {x:.1f},{y_base:.1f} L {x:.1f},{y:.1f} L {x:.1f},{y_base:.1f} Z"
+
+    stroke_parts = [f"M {points[0][0]:.1f},{points[0][1]:.1f}"]
+    for i in range(1, len(points) - 1):
+        x0, y0 = points[i]
+        x1, y1 = points[i + 1]
+        mx = (x0 + x1) / 2.0
+        my = (y0 + y1) / 2.0
+        stroke_parts.append(f"Q {x0:.1f},{y0:.1f} {mx:.1f},{my:.1f}")
+    last_x, last_y = points[-1]
+    stroke_parts.append(f"T {last_x:.1f},{last_y:.1f}")
+    stroke_d = " ".join(stroke_parts)
+    area_d = f"{stroke_d} L {last_x:.1f},{y_base:.1f} L {points[0][0]:.1f},{y_base:.1f} Z"
+    return stroke_d, area_d
 
 
 def generate_dashboard_svg(data):
@@ -348,318 +376,236 @@ def generate_dashboard_svg(data):
     cur_val = int(s["current_streak"]) if s["current_streak"].isdigit() else 0
     lng_val = int(s["longest_streak"]) if s["longest_streak"].isdigit() else 0
 
-    def make_digit_col(x, start_y, step_y, font_size):
-        lines = []
-        for d in range(10):
-            lines.append(f'<text x="{x}" y="{start_y + d * step_y:.1f}" text-anchor="middle" font-size="{font_size}" font-weight="800" fill="url(#numfill)">{d}</text>')
-        for d in range(10):
-            lines.append(f'<text x="{x}" y="{start_y + (10 + d) * step_y:.1f}" text-anchor="middle" font-size="{font_size}" font-weight="800" fill="url(#numfill)">{d}</text>')
-        return "\n".join(lines)
-
-    # Total contributions digits (support up to 4 digits seamlessly; 3 digits centered by default)
-    d_str = str(tot_val)
-    if len(d_str) >= 4:
-        tot_digits = [(int(ch), 74.0 + i * 38.0) for i, ch in enumerate(d_str[-4:])]
-        tot_font = 62
-        tot_clip_w = 165.0
-    else:
-        padded = d_str.rjust(3, "0")
-        tot_digits = [(int(ch), 90.5 + i * 45.0) for i, ch in enumerate(padded)]
-        tot_font = 72
-        tot_clip_w = 143.0
-
-    tot_css = []
-    tot_kf = []
-    tot_groups = []
-    for idx, (dig, x_pos) in enumerate(tot_digits, start=1):
-        shift = -(10 + dig) * 100.8
-        dur = 1.4 + (idx - 1) * 0.15
-        tot_css.append(f".roll-d{idx} {{ animation: roll_d{idx} {dur:.2f}s cubic-bezier(0.16, 1, 0.3, 1) forwards; }}")
-        tot_kf.append(f"@keyframes roll_d{idx} {{ 0% {{ transform: translateY(0px); }} 100% {{ transform: translateY({shift:.1f}px); }} }}")
-        col_markup = make_digit_col(x_pos, 218.0, 100.8, tot_font)
-        tot_groups.append(f'<g class="roll-d{idx}" style="transform:translateY({shift:.1f}px)">\n      {col_markup}\n    </g>')
-
-    # Current streak digits (2 digits)
-    s_d1 = (cur_val // 10) % 10
-    s_d2 = cur_val % 10
-    shift_sd1 = -(10 + s_d1) * 64.4
-    shift_sd2 = -(10 + s_d2) * 64.4
-    s_col1 = make_digit_col(457.5, 194.0, 64.4, 42)
-    s_col2 = make_digit_col(486.5, 194.0, 64.4, 42)
-
-    # Longest streak digits (2 digits)
-    l_d1 = (lng_val // 10) % 10
-    l_d2 = lng_val % 10
-    shift_ld1 = -(10 + l_d1) * 100.8
-    shift_ld2 = -(10 + l_d2) * 100.8
-    l_col1 = make_digit_col(910.5, 218.0, 100.8, 72)
-    l_col2 = make_digit_col(955.5, 218.0, 100.8, 72)
-
-    if cur_val > 0 and cur_val == lng_val:
-        streak_sub = "Matches the longest streak"
-    elif cur_val > 0:
-        streak_sub = f"Personal best: {lng_val} days"
-    else:
-        streak_sub = f"Longest streak: {lng_val} days"
-
-    # Hourly bars & dynamic scaling + peak window detection
     hourly = data["hourly"]
     total_hourly_commits = sum(hourly)
     peak_hour = max(range(24), key=lambda h_idx: hourly[h_idx])
     max_h_val = max(max(hourly), 1)
-    # Pick clean step (5, 10, 15, 20, ...) so 3*step >= max_h_val
     raw_step = max(1, math.ceil(max_h_val / 3.0))
     step = ((raw_step + 4) // 5) * 5 if max_h_val > 12 else raw_step
     top_scale = step * 3
 
     best_win_start = max(range(19), key=lambda start: sum(hourly[start : start + 6]))
     best_win_end = best_win_start + 5
-    peak_x = round(112.4 + best_win_start * 42.85 - 6.0, 1)
-    peak_w = round(5 * 42.85 + 26.0 + 12.0, 1)
+
+    # Waveform coordinates inside Right Panel (x=512, w=652)
+    x_start = 562.0
+    x_step = 568.0 / 23.0
+    y_base = 330.0
+    chart_h = 132.0
+
+    pts = []
+    stems = []
+    nodes = []
+    for i, count in enumerate(hourly):
+        px = round(x_start + i * x_step, 1)
+        py = round(y_base - (count / top_scale) * chart_h, 1)
+        pts.append((px, py))
+        if count > 0:
+            stems.append(
+                f'<line x1="{px}" y1="{y_base}" x2="{px}" y2="{py}" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1.5"/>'
+            )
+            is_peak = i == peak_hour
+            node_r = "4.5" if is_peak else "2.8"
+            node_c = "#34D399" if is_peak else "#38BDF8"
+            nodes.append(
+                f'<circle cx="{px}" cy="{py}" r="{node_r}" fill="{node_c}" stroke="#080C16" stroke-width="1.2">'
+                f'<title>{i:02d}:00 - {count} commits</title></circle>'
+            )
+            if is_peak or count >= max_h_val * 0.6:
+                nodes.append(
+                    f'<text x="{px}" y="{round(py - 9, 1)}" text-anchor="middle" font-size="10" font-weight="700" fill="{node_c}">{count}</text>'
+                )
+
+    wave_stroke_d, wave_area_d = build_smooth_waveform(pts, y_base)
+    peak_x = round(x_start + best_win_start * x_step - 8.0, 1)
+    peak_w = round(5 * x_step + 16.0, 1)
     peak_label_x = round(peak_x + peak_w / 2.0, 1)
 
-    base_y = 464.0
-    chart_h = 90.0
-    bar_rects = []
-    bar_values = []
-    for i, count in enumerate(hourly):
-        x = round(112.4 + i * 42.85, 1)
-        h = round(max((count / top_scale) * chart_h, 4.0), 1)
-        y = round(base_y - h, 1)
-        is_peak = best_win_start <= i <= best_win_end
-        fill = "url(#barPeak)" if is_peak else "url(#bar)"
-        delay = round(0.12 + i * 0.035, 3)
-        bar_rects.append(
-            f'<rect class="b-bar" style="animation-delay:{delay}s" x="{x}" y="{y}" width="26" height="{h}" rx="5" fill="{fill}">'
-            f'<title>{i:02d}:00 - {count} commits</title></rect>'
-        )
-        if count > 0:
-            val_color = "#5EEAD4" if i == peak_hour else "#8B949E"
-            val_weight = "700" if i == peak_hour else "600"
-            bar_values.append(
-                f'<text class="fade-in-text" x="{round(x + 13.0, 1)}" y="{round(y - 5.0, 1)}" text-anchor="middle" font-size="9.5" font-weight="{val_weight}" fill="{val_color}">{count}</text>'
-            )
-    bars_str = "\n  ".join(bar_rects)
-    bar_vals_str = "\n  ".join(bar_values)
-
-    y_ticks_svg = (
-        f'<line x1="100" y1="464.0" x2="1132" y2="464.0" stroke="#FFFFFF" stroke-opacity="0.14"/>\n'
-        f'  <text x="90" y="468.0" text-anchor="end" font-size="11" fill="#8B949E">0</text>\n'
-        f'  <line x1="100" y1="434.0" x2="1132" y2="434.0" stroke="#FFFFFF" stroke-opacity="0.05"/>\n'
-        f'  <text x="90" y="438.0" text-anchor="end" font-size="11" fill="#8B949E">{step}</text>\n'
-        f'  <line x1="100" y1="404.0" x2="1132" y2="404.0" stroke="#FFFFFF" stroke-opacity="0.05"/>\n'
-        f'  <text x="90" y="408.0" text-anchor="end" font-size="11" fill="#8B949E">{step * 2}</text>\n'
-        f'  <line x1="100" y1="374.0" x2="1132" y2="374.0" stroke="#FFFFFF" stroke-opacity="0.05"/>\n'
-        f'  <text x="90" y="378.0" text-anchor="end" font-size="11" fill="#8B949E">{step * 3}</text>'
-    )
+    y_ticks_svg = "\n  ".join([
+        f'<line x1="554" y1="{y_base - k * (chart_h / 3.0):.1f}" x2="1138" y2="{y_base - k * (chart_h / 3.0):.1f}" stroke="#1E293B" stroke-width="1" stroke-dasharray="3,4"/>\n'
+        f'  <text x="546" y="{y_base - k * (chart_h / 3.0) + 4:.1f}" text-anchor="end" font-size="10.5" fill="#64748B">{step * k}</text>'
+        for k in range(4)
+    ])
 
     hour_labels_svg = "\n  ".join(
-        f'<text x="{round(112.4 + hr * 42.85 + 13.0, 1)}" y="482" text-anchor="middle" font-size="11" fill="#8B949E">{hr:02d}</text>'
+        f'<text x="{round(x_start + hr * x_step, 1)}" y="352" text-anchor="middle" font-size="10.5" fill="#64748B">{hr:02d}</text>'
         for hr in range(0, 24, 2)
     )
 
-    r_legend, r_circles, r_css, r_kf, r_center = build_donut_section(
-        data["repo_langs_pct"], "r", 450, 658, 74, 302
-    )
-    c_legend, c_circles, c_css, c_kf, c_center = build_donut_section(
-        data["commit_langs_pct"], "c", 1020, 658, 644, 872
-    )
+    r_seg, r_rows, r_css, r_kf = build_language_matrix(data["repo_langs_pct"], "r", 36, 400, 554)
+    c_seg, c_rows, c_css, c_kf = build_language_matrix(data["commit_langs_pct"], "c", 610, 400, 554)
 
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 790" width="100%" height="100%" role="img" aria-label="GitHub stats for {USERNAME}">
-<title>GitHub stats for {USERNAME}</title>
-<desc>Total contributions, current and longest streak, commits by hour, and top languages by repository and commit.</desc>
+    max_langs = max(len(data["repo_langs_pct"]), len(data["commit_langs_pct"]), 1)
+    lang_panel_h = max(206, 114 + max_langs * 36)
+    svg_h = 400 + lang_panel_h + 26
+
+    top_r_name, top_r_pct, top_r_col = data["repo_langs_pct"][0]
+    top_c_name, top_c_pct, top_c_col = data["commit_langs_pct"][0]
+
+    # Streak arcs for concentric dual gauge (centered at 152, 238)
+    outer_circ = 2.0 * math.pi * 74.0  # 464.96
+    inner_circ = 2.0 * math.pi * 54.0  # 339.29
+    cur_ratio = min(cur_val / max(lng_val, 1), 1.0) if lng_val > 0 else 0.15
+    inner_dash = max(cur_ratio * inner_circ, 40.0)
+
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 {svg_h}" width="100%" height="100%" role="img" aria-label="GitHub telemetry for {USERNAME}">
+<title>GitHub telemetry for {USERNAME}</title>
+<desc>Beluga00x Bento Telemetry Command Grid: contributions, streaks, 24h commit waveform, and language footprint.</desc>
 <style>
-text {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'; font-variant-numeric: tabular-nums; }}
+  text {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; font-variant-numeric: tabular-nums; }}
+  .mono {{ font-family: ui-monospace, SFMono-Regular, 'Fira Code', Menlo, monospace; }}
 
-/* Page Load Card Fade In */
-.card-fade {{ animation: cardFadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }}
-@keyframes cardFadeIn {{
-  0% {{ opacity: 0; transform: translateY(6px); }}
-  100% {{ opacity: 1; transform: translateY(0); }}
-}}
+  .card-fade {{ animation: cardFadeIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards; }}
+  @keyframes cardFadeIn {{ 0% {{ opacity: 0; transform: translateY(6px); }} 100% {{ opacity: 1; transform: translateY(0); }} }}
 
-/* Page Load Number Rolls */
-{chr(10).join(tot_css)}
-.roll-sd1 {{ animation: roll_sd1 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }}
-.roll-sd2 {{ animation: roll_sd2 1.55s cubic-bezier(0.16, 1, 0.3, 1) forwards; }}
-.roll-ld1 {{ animation: roll_ld1 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }}
-.roll-ld2 {{ animation: roll_ld2 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }}
+  .arc-outer {{
+    stroke-dasharray: {outer_circ:.2f};
+    stroke-dashoffset: {outer_circ:.2f};
+    animation: drawOuter 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }}
+  @keyframes drawOuter {{ 0% {{ stroke-dashoffset: {outer_circ:.2f}; }} 100% {{ stroke-dashoffset: 0; }} }}
 
-{chr(10).join(tot_kf)}
-@keyframes roll_sd1 {{ 0% {{ transform: translateY(0px); }} 100% {{ transform: translateY({shift_sd1:.1f}px); }} }}
-@keyframes roll_sd2 {{ 0% {{ transform: translateY(0px); }} 100% {{ transform: translateY({shift_sd2:.1f}px); }} }}
-@keyframes roll_ld1 {{ 0% {{ transform: translateY(0px); }} 100% {{ transform: translateY({shift_ld1:.1f}px); }} }}
-@keyframes roll_ld2 {{ 0% {{ transform: translateY(0px); }} 100% {{ transform: translateY({shift_ld2:.1f}px); }} }}
+  .arc-inner {{
+    stroke-dasharray: {inner_dash:.2f} {inner_circ:.2f};
+    stroke-dashoffset: {inner_dash:.2f};
+    animation: drawInner 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.15s;
+  }}
+  @keyframes drawInner {{ 0% {{ stroke-dashoffset: {inner_dash:.2f}; }} 100% {{ stroke-dashoffset: 0; }} }}
 
-/* Streak Gauge Ring Draw */
-.ring-draw {{
-  stroke-dasharray: 389.56;
-  stroke-dashoffset: 389.56;
-  animation: drawRing 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}}
-@keyframes drawRing {{
-  0% {{ stroke-dashoffset: 389.56; }}
-  100% {{ stroke-dashoffset: 0; }}
-}}
-.dot-fade {{ animation: dotFadeIn 0.4s ease 1.2s forwards; opacity: 0; }}
-@keyframes dotFadeIn {{ 0% {{ opacity: 0; }} 100% {{ opacity: 1; }} }}
+  .wave-line {{
+    stroke-dasharray: 1400;
+    stroke-dashoffset: 1400;
+    animation: drawWave 1.4s ease-out forwards;
+  }}
+  @keyframes drawWave {{ 0% {{ stroke-dashoffset: 1400; }} 100% {{ stroke-dashoffset: 0; }} }}
 
-/* Commit Hour Bars Waterfall Growth */
-.b-bar {{
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  animation: barGrow 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}}
-@keyframes barGrow {{
-  0% {{ transform: scaleY(0); }}
-  100% {{ transform: scaleY(1); }}
-}}
+  {r_css}
+  {c_css}
+  {r_kf}
+  {c_kf}
 
-/* Donut Chart Segment Sweeps */
-{r_css}
-{c_css}
-{r_kf}
-{c_kf}
+  @keyframes ledPulse {{ 0%, 100% {{ opacity: 0.5; }} 50% {{ opacity: 1; }} }}
+  .led-live {{ animation: ledPulse 1.8s ease-in-out infinite; }}
 
-.fade-in-text {{ animation: textFadeIn 0.6s ease forwards 0.7s; opacity: 0; }}
-@keyframes textFadeIn {{ 0% {{ opacity: 0; }} 100% {{ opacity: 1; }} }}
+  @keyframes peakBand {{ 0%, 100% {{ fill-opacity: 0.08; stroke-opacity: 0.25; }} 50% {{ fill-opacity: 0.15; stroke-opacity: 0.5; }} }}
+  .peak-band {{ animation: peakBand 3s ease-in-out infinite; }}
 
-/* Subtle Living Radar Sweeps and Glows */
-@keyframes radarSweep {{ from {{ transform: rotate(0deg); }} to {{ transform: rotate(360deg); }} }}
-.radar-spin-left {{ transform-origin: 450px 658px; animation: radarSweep 14s linear infinite; }}
-.radar-spin-right {{ transform-origin: 1020px 658px; animation: radarSweep 14s linear infinite; }}
-
-@keyframes peakBoxPulse {{
-  0%, 100% {{ fill-opacity: 0.08; stroke-opacity: 0.25; }}
-  50% {{ fill-opacity: 0.15; stroke-opacity: 0.55; }}
-}}
-.peak-glow {{ animation: peakBoxPulse 3s ease-in-out infinite; }}
-
-@media (prefers-reduced-motion: reduce) {{
-  * {{ animation: none !important; }}
-}}
+  @media (prefers-reduced-motion: reduce) {{
+    * {{ animation: none !important; }}
+  }}
 </style>
 
 <defs>
-  <linearGradient id="numfill" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#FFFFFF"/>
-    <stop offset="1" stop-color="#CBD5E1"/>
+  <linearGradient id="topLaser" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#7C3AED"/>
+    <stop offset="0.5" stop-color="#38BDF8"/>
+    <stop offset="1" stop-color="#34D399"/>
   </linearGradient>
-  <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+  <linearGradient id="outerArcGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#7C3AED"/>
+    <stop offset="1" stop-color="#A78BFA"/>
+  </linearGradient>
+  <linearGradient id="innerArcGrad" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0" stop-color="#38BDF8"/>
-    <stop offset="0.55" stop-color="#818CF8"/>
-    <stop offset="1" stop-color="#A855F7"/>
+    <stop offset="1" stop-color="#34D399"/>
   </linearGradient>
-  <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#818CF8"/>
-    <stop offset="1" stop-color="#4C1D95" stop-opacity="0.85"/>
-  </linearGradient>
-  <linearGradient id="barPeak" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#38BDF8"/>
-    <stop offset="1" stop-color="#7C3AED"/>
-  </linearGradient>
-  <linearGradient id="tileEdge" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#7C3AED" stop-opacity="0.65"/>
-    <stop offset="0.5" stop-color="#38BDF8" stop-opacity="0.4"/>
-    <stop offset="1" stop-color="#34D399" stop-opacity="0.55"/>
+  <linearGradient id="waveArea" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#38BDF8" stop-opacity="0.35"/>
+    <stop offset="0.7" stop-color="#7C3AED" stop-opacity="0.10"/>
+    <stop offset="1" stop-color="#080C16" stop-opacity="0"/>
   </linearGradient>
   <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
     <feGaussianBlur stdDeviation="3" result="b"/>
     <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
   </filter>
-
-  <!-- ClipPaths for Rolling Digits -->
-  <clipPath id="c_tot"><rect x="58.0" y="146.0" width="{tot_clip_w:.1f}" height="84.0"/></clipPath>
-  <clipPath id="c_str"><rect x="439.0" y="156.0" width="66.0" height="52.0"/></clipPath>
-  <clipPath id="c_lng"><rect x="884.0" y="146.0" width="98.0" height="84.0"/></clipPath>
+  <pattern id="bentoGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+    <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1E293B" stroke-width="0.5" stroke-opacity="0.35"/>
+  </pattern>
 </defs>
 
-<rect width="1200" height="790" fill="none"/>
+<!-- Main Telemetry Command Shell -->
+<rect x="1.5" y="1.5" width="1197" height="{svg_h - 3}" rx="18" fill="#060913" stroke="#263147" stroke-width="1.3"/>
+<rect x="1.5" y="1.5" width="1197" height="{svg_h - 3}" rx="18" fill="url(#bentoGrid)"/>
+<line x1="28" y1="2" x2="1172" y2="2" stroke="url(#topLaser)" stroke-width="2.4"/>
 
-<g id="content" opacity="1">
-  <text x="40" y="54" font-size="24" font-weight="700" fill="#F0F6FC" letter-spacing="-0.4">GitHub stats</text>
+<!-- Header Strip -->
+<rect x="36" y="22" width="6" height="18" rx="1.5" fill="#38BDF8"/>
+<text x="52" y="37" class="mono" font-size="14" font-weight="700" fill="#F8FAFC">BELUGA00X // DEVELOPER TELEMETRY COMMAND GRID</text>
+<rect x="974" y="18" width="190" height="26" rx="13" fill="#0F172A" stroke="#263147" stroke-width="1"/>
+<circle cx="991" cy="31" r="4" fill="#34D399" class="led-live"/>
+<text x="1003" y="35" class="mono" font-size="10.5" font-weight="700" fill="#38BDF8">LIVE SYNC • UTC+5:30</text>
 
-  <!-- Top Card 1: Total Contributions -->
-  <rect class="card-fade" x="40" y="84" width="300" height="190" rx="16" fill="#0B1120" fill-opacity="0.72" stroke="#263147" stroke-width="1"/>
-  <text x="68" y="126" font-size="15" font-weight="600" fill="#94A3B8">Total contributions</text>
-  <g clip-path="url(#c_tot)">
-    {chr(10).join(tot_groups)}
-  </g>
-  <text class="fade-in-text" x="68" y="248" font-size="13" font-weight="600" fill="#38BDF8">{s['total_range']}</text>
+<!-- ==================== PANEL 01: CONTRIBUTIONS & STREAK CORE ==================== -->
+<rect class="card-fade" x="36" y="70" width="456" height="308" rx="16" fill="#0B1120" fill-opacity="0.88" stroke="#263147" stroke-width="1.2"/>
+<text x="62" y="102" class="mono" font-size="11.5" font-weight="700" fill="#A78BFA">01 // CONTRIBUTIONS &amp; STREAK CORE</text>
+<line x1="62" y1="114" x2="466" y2="114" stroke="#1E293B" stroke-width="1"/>
 
-  <!-- Top Card 2: Current Streak (Center Gauge) -->
-  <rect class="card-fade" x="360" y="84" width="480" height="190" rx="16" fill="#0B1120" fill-opacity="0.72" stroke="url(#tileEdge)" stroke-width="1.4"/>
-  <circle cx="472" cy="179" r="62" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="10"/>
-  <circle class="ring-draw" cx="472" cy="179" r="62" fill="none" stroke="url(#ring)" stroke-width="10" stroke-linecap="round" stroke-dashoffset="0" transform="rotate(-90 472 179)" filter="url(#glow)"/>
-  <circle class="dot-fade" r="4" fill="#FFFFFF" filter="url(#glow)">
-    <animateMotion dur="5s" repeatCount="indefinite" path="M 472,117 A 62,62 0 1,1 471.99,117"/>
-  </circle>
+<!-- Concentric Dual Gauge -->
+<circle cx="152" cy="242" r="74" fill="none" stroke="#1E293B" stroke-width="9"/>
+<circle class="arc-outer" cx="152" cy="242" r="74" fill="none" stroke="url(#outerArcGrad)" stroke-width="9" stroke-linecap="round" transform="rotate(-90 152 242)"/>
+<circle cx="152" cy="242" r="54" fill="none" stroke="#1E293B" stroke-width="9"/>
+<circle class="arc-inner" cx="152" cy="242" r="54" fill="none" stroke="url(#innerArcGrad)" stroke-width="9" stroke-linecap="round" transform="rotate(-90 152 242)" filter="url(#glow)"/>
+<circle r="3.8" fill="#FFFFFF" filter="url(#glow)">
+  <animateMotion dur="5s" repeatCount="indefinite" path="M 152,188 A 54,54 0 1,1 151.99,188"/>
+</circle>
+<text x="152" y="246" text-anchor="middle" font-size="36" font-weight="800" fill="#F8FAFC">{cur_val:02d}</text>
+<text x="152" y="266" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#38BDF8">DAYS STREAK</text>
 
-  <g clip-path="url(#c_str)">
-    <g class="roll-sd1" style="transform:translateY({shift_sd1:.1f}px)">
-      {s_col1}
-    </g>
-    <g class="roll-sd2" style="transform:translateY({shift_sd2:.1f}px)">
-      {s_col2}
-    </g>
-  </g>
-  <text x="472" y="217" text-anchor="middle" font-size="12" font-weight="600" fill="#8B949E">days</text>
-  <text x="574" y="162" font-size="19" font-weight="700" fill="#F0F6FC">Current streak</text>
-  <text class="fade-in-text" x="574" y="188" font-size="14" fill="#38BDF8" font-weight="600">{s['current_range']}</text>
-  <text class="fade-in-text" x="574" y="216" font-size="13" fill="#94A3B8">{streak_sub}</text>
-
-  <!-- Top Card 3: Longest Streak -->
-  <rect class="card-fade" x="860" y="84" width="300" height="190" rx="16" fill="#0B1120" fill-opacity="0.72" stroke="#263147" stroke-width="1"/>
-  <text x="888" y="126" font-size="15" font-weight="600" fill="#94A3B8">Longest streak</text>
-  <g clip-path="url(#c_lng)">
-    <g class="roll-ld1" style="transform:translateY({shift_ld1:.1f}px)">
-      {l_col1}
-    </g>
-    <g class="roll-ld2" style="transform:translateY({shift_ld2:.1f}px)">
-      {l_col2}
-    </g>
-  </g>
-  <text x="982" y="208" font-size="20" font-weight="600" fill="#94A3B8">days</text>
-  <text class="fade-in-text" x="888" y="248" font-size="13" font-weight="600" fill="#A78BFA">{s['longest_range']}</text>
-
-  <!-- Middle Card: Commits by Hour -->
-  <rect class="card-fade" x="40" y="294" width="1120" height="200" rx="16" fill="#0B1120" fill-opacity="0.72" stroke="#263147" stroke-width="1"/>
-  <text x="68" y="328" font-size="17" font-weight="700" fill="#F0F6FC">Commits by hour</text>
-  <text x="1132" y="328" text-anchor="end" font-size="13" fill="#94A3B8">{total_hourly_commits} commits • Peak {peak_hour:02d}:00 • UTC+5:30</text>
-
-  {y_ticks_svg}
-
-  <!-- Peak Hours Highlight -->
-  <g>
-    <rect class="peak-glow" x="{peak_x}" y="342" width="{peak_w}" height="122.0" rx="10" fill="#38BDF8" stroke="#38BDF8" stroke-width="1"/>
-    <text x="{peak_label_x}" y="358" text-anchor="middle" font-size="11.5" font-weight="600" fill="#38BDF8">Peak hours ({best_win_start:02d}:00–{best_win_end:02d}:59)</text>
-  </g>
-
-  <!-- Hourly Bars (00 to 23) -->
-  {bars_str}
-  {bar_vals_str}
-
-  <!-- Hourly Labels -->
-  {hour_labels_svg}
-
-  <!-- Bottom Card Left: Top Languages by Repository -->
-  <rect class="card-fade" x="40" y="514" width="550" height="250" rx="16" fill="#0B1120" fill-opacity="0.72" stroke="#263147" stroke-width="1"/>
-  <text x="68" y="552" font-size="17" font-weight="700" fill="#F0F6FC">Top languages by repository</text>
-  {r_legend}
-  <circle cx="450" cy="658" r="70" fill="none" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="26"/>
-  {r_circles}
-  <circle class="radar-spin-left" cx="450" cy="658" r="86" fill="none" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="12 60 20 80" stroke-opacity="0.45"/>
-  {r_center}
-
-  <!-- Bottom Card Right: Top Languages by Commit -->
-  <rect class="card-fade" x="610" y="514" width="550" height="250" rx="16" fill="#0B1120" fill-opacity="0.72" stroke="#263147" stroke-width="1"/>
-  <text x="638" y="552" font-size="17" font-weight="700" fill="#F0F6FC">Top languages by commit</text>
-  {c_legend}
-  <circle cx="1020" cy="658" r="70" fill="none" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="26"/>
-  {c_circles}
-  <circle class="radar-spin-right" cx="1020" cy="658" r="86" fill="none" stroke="#A78BFA" stroke-width="1.5" stroke-dasharray="15 50 30 70" stroke-opacity="0.45"/>
-  {c_center}
+<!-- Right KPI Stack inside Panel 01 -->
+<g transform="translate(254, 134)">
+  <rect width="214" height="68" rx="10" fill="#080C16" stroke="#1E293B" stroke-width="1"/>
+  <rect x="0" y="12" width="3" height="44" rx="1.5" fill="#38BDF8"/>
+  <text x="16" y="24" class="mono" font-size="9.5" font-weight="700" fill="#94A3B8">TOTAL CONTRIBUTIONS</text>
+  <text x="16" y="48" font-size="24" font-weight="800" fill="#F8FAFC">{tot_val:,}</text>
+  <text x="16" y="61" class="mono" font-size="9" fill="#38BDF8">{s['total_range']}</text>
 </g>
+<g transform="translate(254, 212)">
+  <rect width="214" height="68" rx="10" fill="#080C16" stroke="#1E293B" stroke-width="1"/>
+  <rect x="0" y="12" width="3" height="44" rx="1.5" fill="#34D399"/>
+  <text x="16" y="24" class="mono" font-size="9.5" font-weight="700" fill="#94A3B8">CURRENT STREAK</text>
+  <text x="16" y="48" font-size="22" font-weight="800" fill="#F8FAFC">{cur_val} days</text>
+  <text x="16" y="61" class="mono" font-size="9" fill="#34D399">{s['current_range']}</text>
+</g>
+<g transform="translate(254, 290)">
+  <rect width="214" height="68" rx="10" fill="#080C16" stroke="#1E293B" stroke-width="1"/>
+  <rect x="0" y="12" width="3" height="44" rx="1.5" fill="#A78BFA"/>
+  <text x="16" y="24" class="mono" font-size="9.5" font-weight="700" fill="#94A3B8">LONGEST STREAK</text>
+  <text x="16" y="48" font-size="22" font-weight="800" fill="#F8FAFC">{lng_val} days</text>
+  <text x="16" y="61" class="mono" font-size="9" fill="#A78BFA">{s['longest_range']}</text>
+</g>
+
+<!-- ==================== PANEL 02: 24H COMMIT WAVEFORM ==================== -->
+<rect class="card-fade" x="512" y="70" width="652" height="308" rx="16" fill="#0B1120" fill-opacity="0.88" stroke="#263147" stroke-width="1.2"/>
+<text x="538" y="102" class="mono" font-size="11.5" font-weight="700" fill="#38BDF8">02 // 24H COMMIT VELOCITY WAVEFORM</text>
+<text x="1138" y="102" text-anchor="end" class="mono" font-size="11" font-weight="600" fill="#94A3B8">{total_hourly_commits} commits &#8226; Peak <tspan fill="#34D399" font-weight="700">{peak_hour:02d}:00</tspan></text>
+<line x1="538" y1="114" x2="1138" y2="114" stroke="#1E293B" stroke-width="1"/>
+
+{y_ticks_svg}
+
+<!-- Peak Window Highlight -->
+<rect class="peak-band" x="{peak_x}" y="138" width="{peak_w}" height="192" rx="10" fill="#38BDF8" stroke="#38BDF8" stroke-width="1"/>
+<text x="{peak_label_x}" y="155" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#38BDF8">PEAK WINDOW ({best_win_start:02d}:00–{best_win_end:02d}:59)</text>
+
+<!-- Waveform Area + Stems + Smooth Spline + Data Nodes -->
+<path d="{wave_area_d}" fill="url(#waveArea)"/>
+{" ".join(stems)}
+<path class="wave-line" d="{wave_stroke_d}" fill="none" stroke="#38BDF8" stroke-width="2.6" stroke-linecap="round" filter="url(#glow)"/>
+{" ".join(nodes)}
+{hour_labels_svg}
+
+<!-- ==================== PANEL 03: REPOSITORY LANGUAGE MATRIX ==================== -->
+<rect class="card-fade" x="36" y="400" width="554" height="{lang_panel_h}" rx="16" fill="#0B1120" fill-opacity="0.88" stroke="#263147" stroke-width="1.2"/>
+<text x="64" y="434" class="mono" font-size="11.5" font-weight="700" fill="#DEA584">03 // REPOSITORY LANGUAGE MATRIX</text>
+<text x="562" y="434" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="{top_r_col}">TOP: {top_r_name.upper()} ({top_r_pct}%)</text>
+{r_seg}
+{r_rows}
+
+<!-- ==================== PANEL 04: COMMIT WEIGHT BY LANGUAGE ==================== -->
+<rect class="card-fade" x="610" y="400" width="554" height="{lang_panel_h}" rx="16" fill="#0B1120" fill-opacity="0.88" stroke="#263147" stroke-width="1.2"/>
+<text x="638" y="434" class="mono" font-size="11.5" font-weight="700" fill="#34D399">04 // COMMIT WEIGHT BY LANGUAGE</text>
+<text x="1136" y="434" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="{top_c_col}">TOP: {top_c_name.upper()} ({top_c_pct}%)</text>
+{c_seg}
+{c_rows}
 </svg>"""
     return svg
 
