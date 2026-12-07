@@ -32,9 +32,10 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Run Stats, Sentry & Live Activity Generators
+      - name: Run Stats, Arcade Matrix & Live Activity Generators
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_STATS_TOKEN: ${{ secrets.GH_STATS_TOKEN }}
         run: |
           python scripts/update_stats.py
 
