@@ -2,8 +2,8 @@ name: Auto-Update GitHub Stats & Live Activity
 
 on:
   schedule:
-    # Fastest GitHub Actions polling interval (every 5 minutes)
-    - cron: '*/5 * * * *'
+    # Off-peak 15-min intervals to avoid GitHub Actions :00/:05/:30 queue spikes
+    - cron: '7,22,37,52 * * * *'
   push:
     branches:
       - main
