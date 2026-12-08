@@ -1230,7 +1230,7 @@
 
   <!-- Bottom Arcade Scoreboard & Legend -->
   <g transform="translate(72, 212)">
-    <text x="0" y="8" fill="#94A3B8" font-size="9.5" font-weight="600" font-family="ui-monospace, SFMono-Regular, monospace">SCORE: 1,460 PTS • 146 CONTRIBUTIONS • 17 TARGETS</text>
+    <text x="0" y="8" fill="#94A3B8" font-size="9.5" font-weight="600" font-family="ui-monospace, SFMono-Regular, monospace">SCORE: 1,480 PTS • 148 CONTRIBUTIONS • 17 TARGETS</text>
     <g transform="translate(624, 0)">
       <text x="-26" y="8" fill="#64748B" font-size="8.5" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">Less</text>
       <rect x="0" y="0" width="9" height="9" rx="2" fill="#131B2E"/>

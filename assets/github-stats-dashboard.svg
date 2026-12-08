@@ -38,9 +38,9 @@
   @keyframes grow_r1 { 0% { width: 0px; } 100% { width: 111.5px; } }
 @keyframes grow_r2 { 0% { width: 0px; } 100% { width: 108.2px; } }
 @keyframes grow_r3 { 0% { width: 0px; } 100% { width: 108.2px; } }
-  @keyframes grow_c1 { 0% { width: 0px; } 100% { width: 160.7px; } }
-@keyframes grow_c2 { 0% { width: 0px; } 100% { width: 108.2px; } }
-@keyframes grow_c3 { 0% { width: 0px; } 100% { width: 59.0px; } }
+  @keyframes grow_c1 { 0% { width: 0px; } 100% { width: 154.2px; } }
+@keyframes grow_c2 { 0% { width: 0px; } 100% { width: 118.1px; } }
+@keyframes grow_c3 { 0% { width: 0px; } 100% { width: 55.8px; } }
 
   @keyframes ledPulse { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
   .led-live { animation: ledPulse 1.8s ease-in-out infinite; }
@@ -114,7 +114,7 @@
   <rect width="214" height="68" rx="10" fill="#080C16" stroke="#1E293B" stroke-width="1"/>
   <rect x="0" y="12" width="3" height="44" rx="1.5" fill="#38BDF8"/>
   <text x="16" y="24" class="mono" font-size="9.5" font-weight="700" fill="#94A3B8">TOTAL CONTRIBUTIONS</text>
-  <text x="16" y="48" font-size="24" font-weight="800" fill="#F8FAFC">136</text>
+  <text x="16" y="48" font-size="24" font-weight="800" fill="#F8FAFC">149</text>
   <text x="16" y="61" class="mono" font-size="9" fill="#38BDF8">Dec 24, 2022 - Present</text>
 </g>
 <g transform="translate(254, 212)">
@@ -135,7 +135,7 @@
 <!-- ==================== PANEL 02: 24H COMMIT WAVEFORM ==================== -->
 <rect class="card-fade" x="512" y="70" width="652" height="308" rx="16" fill="#0B1120" fill-opacity="0.88" stroke="#263147" stroke-width="1.2"/>
 <text x="538" y="102" class="mono" font-size="11.5" font-weight="700" fill="#38BDF8">02 // 24H COMMIT VELOCITY WAVEFORM</text>
-<text x="1138" y="102" text-anchor="end" class="mono" font-size="11" font-weight="600" fill="#94A3B8">57 commits &#8226; Peak <tspan fill="#34D399" font-weight="700">13:00</tspan></text>
+<text x="1138" y="102" text-anchor="end" class="mono" font-size="11" font-weight="600" fill="#94A3B8">59 commits &#8226; Peak <tspan fill="#34D399" font-weight="700">13:00</tspan></text>
 <line x1="538" y1="114" x2="1138" y2="114" stroke="#1E293B" stroke-width="1"/>
 
 <line x1="554" y1="330.0" x2="1138" y2="330.0" stroke="#1E293B" stroke-width="1" stroke-dasharray="3,4"/>
@@ -152,10 +152,10 @@
 <text x="895.5" y="155" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#38BDF8">PEAK WINDOW (11:00–16:59)</text>
 
 <!-- Waveform Area + Stems + Smooth Spline + Data Nodes -->
-<path d="M 562.0,271.3 Q 586.7,212.7 599.0,249.3 Q 611.4,286.0 623.8,308.0 Q 636.1,330.0 648.5,330.0 Q 660.8,330.0 673.1,330.0 Q 685.5,330.0 697.9,330.0 Q 710.2,330.0 722.5,330.0 Q 734.9,330.0 747.2,330.0 Q 759.6,330.0 772.0,330.0 Q 784.3,330.0 796.6,330.0 Q 809.0,330.0 821.4,330.0 Q 833.7,330.0 846.0,278.6 Q 858.3,227.3 870.6,212.7 Q 883.0,198.0 895.4,264.0 Q 907.7,330.0 920.0,315.4 Q 932.4,300.7 944.8,278.7 Q 957.1,256.7 969.5,293.4 Q 981.8,330.0 994.1,308.0 Q 1006.5,286.0 1018.9,300.6 Q 1031.2,315.3 1043.6,322.6 Q 1055.9,330.0 1068.2,264.0 Q 1080.6,198.0 1092.9,249.3 Q 1105.3,300.7 1117.7,286.0 T 1130.0,271.3 L 1130.0,330.0 L 562.0,330.0 Z" fill="url(#waveArea)"/>
-<line x1="562.0" y1="330.0" x2="562.0" y2="271.3" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1.5"/> <line x1="586.7" y1="330.0" x2="586.7" y2="212.7" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1.5"/> <line x1="611.4" y1="330.0" x2="611.4" y2="286.0" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1.5"/> <line x1="858.3" y1="330.0" x2="858.3" y2="227.3" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1.5"/> <line x1="883.0" y1="330.0" x2="883.0" y2="198.0" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1.5"/> <line x1="932.4" y1="330.0" x2="932.4" y2="300.7" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1.5"/> <line x1="957.1" y1="330.0" x2="957.1" y2="256.7" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1.5"/> <line x1="1006.5" y1="330.0" x2="1006.5" y2="286.0" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1.5"/> <line x1="1031.2" y1="330.0" x2="1031.2" y2="315.3" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1.5"/> <line x1="1080.6" y1="330.0" x2="1080.6" y2="198.0" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1.5"/> <line x1="1105.3" y1="330.0" x2="1105.3" y2="300.7" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1.5"/> <line x1="1130.0" y1="330.0" x2="1130.0" y2="271.3" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1.5"/>
-<path class="wave-line" d="M 562.0,271.3 Q 586.7,212.7 599.0,249.3 Q 611.4,286.0 623.8,308.0 Q 636.1,330.0 648.5,330.0 Q 660.8,330.0 673.1,330.0 Q 685.5,330.0 697.9,330.0 Q 710.2,330.0 722.5,330.0 Q 734.9,330.0 747.2,330.0 Q 759.6,330.0 772.0,330.0 Q 784.3,330.0 796.6,330.0 Q 809.0,330.0 821.4,330.0 Q 833.7,330.0 846.0,278.6 Q 858.3,227.3 870.6,212.7 Q 883.0,198.0 895.4,264.0 Q 907.7,330.0 920.0,315.4 Q 932.4,300.7 944.8,278.7 Q 957.1,256.7 969.5,293.4 Q 981.8,330.0 994.1,308.0 Q 1006.5,286.0 1018.9,300.6 Q 1031.2,315.3 1043.6,322.6 Q 1055.9,330.0 1068.2,264.0 Q 1080.6,198.0 1092.9,249.3 Q 1105.3,300.7 1117.7,286.0 T 1130.0,271.3" fill="none" stroke="#38BDF8" stroke-width="2.6" stroke-linecap="round" filter="url(#glow)"/>
-<circle cx="562.0" cy="271.3" r="2.8" fill="#38BDF8" stroke="#080C16" stroke-width="1.2"><title>00:00 - 4 commits</title></circle> <circle cx="586.7" cy="212.7" r="2.8" fill="#38BDF8" stroke="#080C16" stroke-width="1.2"><title>01:00 - 8 commits</title></circle> <text x="586.7" y="203.7" text-anchor="middle" font-size="10" font-weight="700" fill="#38BDF8">8</text> <circle cx="611.4" cy="286.0" r="2.8" fill="#38BDF8" stroke="#080C16" stroke-width="1.2"><title>02:00 - 3 commits</title></circle> <circle cx="858.3" cy="227.3" r="2.8" fill="#38BDF8" stroke="#080C16" stroke-width="1.2"><title>12:00 - 7 commits</title></circle> <text x="858.3" y="218.3" text-anchor="middle" font-size="10" font-weight="700" fill="#38BDF8">7</text> <circle cx="883.0" cy="198.0" r="4.5" fill="#34D399" stroke="#080C16" stroke-width="1.2"><title>13:00 - 9 commits</title></circle> <text x="883.0" y="189.0" text-anchor="middle" font-size="10" font-weight="700" fill="#34D399">9</text> <circle cx="932.4" cy="300.7" r="2.8" fill="#38BDF8" stroke="#080C16" stroke-width="1.2"><title>15:00 - 2 commits</title></circle> <circle cx="957.1" cy="256.7" r="2.8" fill="#38BDF8" stroke="#080C16" stroke-width="1.2"><title>16:00 - 5 commits</title></circle> <circle cx="1006.5" cy="286.0" r="2.8" fill="#38BDF8" stroke="#080C16" stroke-width="1.2"><title>18:00 - 3 commits</title></circle> <circle cx="1031.2" cy="315.3" r="2.8" fill="#38BDF8" stroke="#080C16" stroke-width="1.2"><title>19:00 - 1 commits</title></circle> <circle cx="1080.6" cy="198.0" r="2.8" fill="#38BDF8" stroke="#080C16" stroke-width="1.2"><title>21:00 - 9 commits</title></circle> <text x="1080.6" y="189.0" text-anchor="middle" font-size="10" font-weight="700" fill="#38BDF8">9</text> <circle cx="1105.3" cy="300.7" r="2.8" fill="#38BDF8" stroke="#080C16" stroke-width="1.2"><title>22:00 - 2 commits</title></circle> <circle cx="1130.0" cy="271.3" r="2.8" fill="#38BDF8" stroke="#080C16" stroke-width="1.2"><title>23:00 - 4 commits</title></circle>
+<path d="M 562.0,271.3 Q 586.7,212.7 599.0,249.3 Q 611.4,286.0 623.8,308.0 Q 636.1,330.0 648.5,330.0 Q 660.8,330.0 673.1,330.0 Q 685.5,330.0 697.9,330.0 Q 710.2,330.0 722.5,330.0 Q 734.9,330.0 747.2,330.0 Q 759.6,330.0 772.0,330.0 Q 784.3,330.0 796.6,330.0 Q 809.0,330.0 821.4,330.0 Q 833.7,330.0 846.0,278.6 Q 858.3,227.3 870.6,212.7 Q 883.0,198.0 895.4,264.0 Q 907.7,330.0 920.0,315.4 Q 932.4,300.7 944.8,278.7 Q 957.1,256.7 969.5,293.4 Q 981.8,330.0 994.1,308.0 Q 1006.5,286.0 1018.9,300.6 Q 1031.2,315.3 1043.6,322.6 Q 1055.9,330.0 1068.2,264.0 Q 1080.6,198.0 1092.9,249.3 Q 1105.3,300.7 1117.7,271.4 T 1130.0,242.0 L 1130.0,330.0 L 562.0,330.0 Z" fill="url(#waveArea)"/>
+<line x1="562.0" y1="330.0" x2="562.0" y2="271.3" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1.5"/> <line x1="586.7" y1="330.0" x2="586.7" y2="212.7" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1.5"/> <line x1="611.4" y1="330.0" x2="611.4" y2="286.0" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1.5"/> <line x1="858.3" y1="330.0" x2="858.3" y2="227.3" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1.5"/> <line x1="883.0" y1="330.0" x2="883.0" y2="198.0" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1.5"/> <line x1="932.4" y1="330.0" x2="932.4" y2="300.7" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1.5"/> <line x1="957.1" y1="330.0" x2="957.1" y2="256.7" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1.5"/> <line x1="1006.5" y1="330.0" x2="1006.5" y2="286.0" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1.5"/> <line x1="1031.2" y1="330.0" x2="1031.2" y2="315.3" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1.5"/> <line x1="1080.6" y1="330.0" x2="1080.6" y2="198.0" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1.5"/> <line x1="1105.3" y1="330.0" x2="1105.3" y2="300.7" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1.5"/> <line x1="1130.0" y1="330.0" x2="1130.0" y2="242.0" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1.5"/>
+<path class="wave-line" d="M 562.0,271.3 Q 586.7,212.7 599.0,249.3 Q 611.4,286.0 623.8,308.0 Q 636.1,330.0 648.5,330.0 Q 660.8,330.0 673.1,330.0 Q 685.5,330.0 697.9,330.0 Q 710.2,330.0 722.5,330.0 Q 734.9,330.0 747.2,330.0 Q 759.6,330.0 772.0,330.0 Q 784.3,330.0 796.6,330.0 Q 809.0,330.0 821.4,330.0 Q 833.7,330.0 846.0,278.6 Q 858.3,227.3 870.6,212.7 Q 883.0,198.0 895.4,264.0 Q 907.7,330.0 920.0,315.4 Q 932.4,300.7 944.8,278.7 Q 957.1,256.7 969.5,293.4 Q 981.8,330.0 994.1,308.0 Q 1006.5,286.0 1018.9,300.6 Q 1031.2,315.3 1043.6,322.6 Q 1055.9,330.0 1068.2,264.0 Q 1080.6,198.0 1092.9,249.3 Q 1105.3,300.7 1117.7,271.4 T 1130.0,242.0" fill="none" stroke="#38BDF8" stroke-width="2.6" stroke-linecap="round" filter="url(#glow)"/>
+<circle cx="562.0" cy="271.3" r="2.8" fill="#38BDF8" stroke="#080C16" stroke-width="1.2"><title>00:00 - 4 commits</title></circle> <circle cx="586.7" cy="212.7" r="2.8" fill="#38BDF8" stroke="#080C16" stroke-width="1.2"><title>01:00 - 8 commits</title></circle> <text x="586.7" y="203.7" text-anchor="middle" font-size="10" font-weight="700" fill="#38BDF8">8</text> <circle cx="611.4" cy="286.0" r="2.8" fill="#38BDF8" stroke="#080C16" stroke-width="1.2"><title>02:00 - 3 commits</title></circle> <circle cx="858.3" cy="227.3" r="2.8" fill="#38BDF8" stroke="#080C16" stroke-width="1.2"><title>12:00 - 7 commits</title></circle> <text x="858.3" y="218.3" text-anchor="middle" font-size="10" font-weight="700" fill="#38BDF8">7</text> <circle cx="883.0" cy="198.0" r="4.5" fill="#34D399" stroke="#080C16" stroke-width="1.2"><title>13:00 - 9 commits</title></circle> <text x="883.0" y="189.0" text-anchor="middle" font-size="10" font-weight="700" fill="#34D399">9</text> <circle cx="932.4" cy="300.7" r="2.8" fill="#38BDF8" stroke="#080C16" stroke-width="1.2"><title>15:00 - 2 commits</title></circle> <circle cx="957.1" cy="256.7" r="2.8" fill="#38BDF8" stroke="#080C16" stroke-width="1.2"><title>16:00 - 5 commits</title></circle> <circle cx="1006.5" cy="286.0" r="2.8" fill="#38BDF8" stroke="#080C16" stroke-width="1.2"><title>18:00 - 3 commits</title></circle> <circle cx="1031.2" cy="315.3" r="2.8" fill="#38BDF8" stroke="#080C16" stroke-width="1.2"><title>19:00 - 1 commits</title></circle> <circle cx="1080.6" cy="198.0" r="2.8" fill="#38BDF8" stroke="#080C16" stroke-width="1.2"><title>21:00 - 9 commits</title></circle> <text x="1080.6" y="189.0" text-anchor="middle" font-size="10" font-weight="700" fill="#38BDF8">9</text> <circle cx="1105.3" cy="300.7" r="2.8" fill="#38BDF8" stroke="#080C16" stroke-width="1.2"><title>22:00 - 2 commits</title></circle> <circle cx="1130.0" cy="242.0" r="2.8" fill="#38BDF8" stroke="#080C16" stroke-width="1.2"><title>23:00 - 6 commits</title></circle> <text x="1130.0" y="233.0" text-anchor="middle" font-size="10" font-weight="700" fill="#38BDF8">6</text>
 <text x="562.0" y="352" text-anchor="middle" font-size="10.5" fill="#64748B">00</text>
   <text x="611.4" y="352" text-anchor="middle" font-size="10.5" fill="#64748B">02</text>
   <text x="660.8" y="352" text-anchor="middle" font-size="10.5" fill="#64748B">04</text>
@@ -198,26 +198,26 @@
 <!-- ==================== PANEL 04: COMMIT WEIGHT BY LANGUAGE ==================== -->
 <rect class="card-fade" x="610" y="400" width="554" height="222" rx="16" fill="#0B1120" fill-opacity="0.88" stroke="#263147" stroke-width="1.2"/>
 <text x="638" y="434" class="mono" font-size="11.5" font-weight="700" fill="#34D399">04 // COMMIT WEIGHT BY LANGUAGE</text>
-<text x="1136" y="434" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#F1E05A">TOP: JAVASCRIPT (49%)</text>
+<text x="1136" y="434" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#F1E05A">TOP: JAVASCRIPT (47%)</text>
 <clipPath id="segclip_c"><rect x="638" y="456" width="498" height="12" rx="6"/></clipPath>
   <g clip-path="url(#segclip_c)">
-    <rect x="638.0" y="456" width="244.0" height="12" fill="#F1E05A"/>
-    <rect x="882.0" y="456" width="164.3" height="12" fill="#DEA584"/>
-    <rect x="1046.4" y="456" width="89.6" height="12" fill="#4F8EF7"/>
+    <rect x="638.0" y="456" width="234.1" height="12" fill="#F1E05A"/>
+    <rect x="872.1" y="456" width="179.3" height="12" fill="#DEA584"/>
+    <rect x="1051.3" y="456" width="84.7" height="12" fill="#4F8EF7"/>
   </g>
 <circle cx="644" cy="494" r="4.5" fill="#F1E05A"/>
   <text x="658" y="498" font-size="13.5" font-weight="600" fill="#E2E8F0">JavaScript</text>
   <rect x="760" y="488" width="328.0" height="9" rx="4.5" fill="#131B2E"/>
-  <rect class="langbar-c1" x="760" y="488" width="160.7" height="9" rx="4.5" fill="#F1E05A"/>
-  <text x="1136" y="498" text-anchor="end" font-size="13" font-weight="700" fill="#F1E05A">49%</text>
+  <rect class="langbar-c1" x="760" y="488" width="154.2" height="9" rx="4.5" fill="#F1E05A"/>
+  <text x="1136" y="498" text-anchor="end" font-size="13" font-weight="700" fill="#F1E05A">47%</text>
   <circle cx="644" cy="530" r="4.5" fill="#DEA584"/>
   <text x="658" y="534" font-size="13.5" font-weight="600" fill="#E2E8F0">Rust</text>
   <rect x="760" y="524" width="328.0" height="9" rx="4.5" fill="#131B2E"/>
-  <rect class="langbar-c2" x="760" y="524" width="108.2" height="9" rx="4.5" fill="#DEA584"/>
-  <text x="1136" y="534" text-anchor="end" font-size="13" font-weight="700" fill="#DEA584">33%</text>
+  <rect class="langbar-c2" x="760" y="524" width="118.1" height="9" rx="4.5" fill="#DEA584"/>
+  <text x="1136" y="534" text-anchor="end" font-size="13" font-weight="700" fill="#DEA584">36%</text>
   <circle cx="644" cy="566" r="4.5" fill="#4F8EF7"/>
   <text x="658" y="570" font-size="13.5" font-weight="600" fill="#E2E8F0">Python</text>
   <rect x="760" y="560" width="328.0" height="9" rx="4.5" fill="#131B2E"/>
-  <rect class="langbar-c3" x="760" y="560" width="59.0" height="9" rx="4.5" fill="#4F8EF7"/>
-  <text x="1136" y="570" text-anchor="end" font-size="13" font-weight="700" fill="#4F8EF7">18%</text>
+  <rect class="langbar-c3" x="760" y="560" width="55.8" height="9" rx="4.5" fill="#4F8EF7"/>
+  <text x="1136" y="570" text-anchor="end" font-size="13" font-weight="700" fill="#4F8EF7">17%</text>
 </svg>
