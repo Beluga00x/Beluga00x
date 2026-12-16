@@ -172,23 +172,23 @@
 <!-- ==================== PANEL 03: REPOSITORY LANGUAGE MATRIX ==================== -->
 <rect class="card-fade" x="36" y="400" width="554" height="222" rx="16" fill="#0B1120" fill-opacity="0.88" stroke="#263147" stroke-width="1.2"/>
 <text x="64" y="434" class="mono" font-size="11.5" font-weight="700" fill="#DEA584">03 // REPOSITORY LANGUAGE MATRIX</text>
-<text x="562" y="434" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#DEA584">TOP: RUST (34%)</text>
+<text x="562" y="434" text-anchor="end" class="mono" font-size="11" font-weight="700" fill="#4F8EF7">TOP: PYTHON (34%)</text>
 <clipPath id="segclip_r"><rect x="64" y="456" width="498" height="12" rx="6"/></clipPath>
   <g clip-path="url(#segclip_r)">
-    <rect x="64.0" y="456" width="169.3" height="12" fill="#DEA584"/>
-    <rect x="233.3" y="456" width="164.3" height="12" fill="#4F8EF7"/>
+    <rect x="64.0" y="456" width="169.3" height="12" fill="#4F8EF7"/>
+    <rect x="233.3" y="456" width="164.3" height="12" fill="#DEA584"/>
     <rect x="397.7" y="456" width="164.3" height="12" fill="#F1E05A"/>
   </g>
-<circle cx="70" cy="494" r="4.5" fill="#DEA584"/>
-  <text x="84" y="498" font-size="13.5" font-weight="600" fill="#E2E8F0">Rust</text>
+<circle cx="70" cy="494" r="4.5" fill="#4F8EF7"/>
+  <text x="84" y="498" font-size="13.5" font-weight="600" fill="#E2E8F0">Python</text>
   <rect x="186" y="488" width="328.0" height="9" rx="4.5" fill="#131B2E"/>
-  <rect class="langbar-r1" x="186" y="488" width="111.5" height="9" rx="4.5" fill="#DEA584"/>
-  <text x="562" y="498" text-anchor="end" font-size="13" font-weight="700" fill="#DEA584">34%</text>
-  <circle cx="70" cy="530" r="4.5" fill="#4F8EF7"/>
-  <text x="84" y="534" font-size="13.5" font-weight="600" fill="#E2E8F0">Python</text>
+  <rect class="langbar-r1" x="186" y="488" width="111.5" height="9" rx="4.5" fill="#4F8EF7"/>
+  <text x="562" y="498" text-anchor="end" font-size="13" font-weight="700" fill="#4F8EF7">34%</text>
+  <circle cx="70" cy="530" r="4.5" fill="#DEA584"/>
+  <text x="84" y="534" font-size="13.5" font-weight="600" fill="#E2E8F0">Rust</text>
   <rect x="186" y="524" width="328.0" height="9" rx="4.5" fill="#131B2E"/>
-  <rect class="langbar-r2" x="186" y="524" width="108.2" height="9" rx="4.5" fill="#4F8EF7"/>
-  <text x="562" y="534" text-anchor="end" font-size="13" font-weight="700" fill="#4F8EF7">33%</text>
+  <rect class="langbar-r2" x="186" y="524" width="108.2" height="9" rx="4.5" fill="#DEA584"/>
+  <text x="562" y="534" text-anchor="end" font-size="13" font-weight="700" fill="#DEA584">33%</text>
   <circle cx="70" cy="566" r="4.5" fill="#F1E05A"/>
   <text x="84" y="570" font-size="13.5" font-weight="600" fill="#E2E8F0">JavaScript</text>
   <rect x="186" y="560" width="328.0" height="9" rx="4.5" fill="#131B2E"/>
