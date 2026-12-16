@@ -33,30 +33,31 @@
       
 @keyframes shipFlight {
   0% { transform: translate(250px, 139px) scale(1, 1); }
-  3.780%, 6.086% { transform: translate(250px, 139px) scale(1, 1); }
-  8.136%, 10.442% { transform: translate(278px, 111px) scale(1, 1); }
-  12.492%, 14.798% { transform: translate(362px, 153px) scale(1, 1); }
-  16.848%, 19.154% { transform: translate(376px, 83px) scale(1, 1); }
-  21.204%, 23.511% { transform: translate(376px, 97px) scale(1, 1); }
-  25.561%, 27.867% { transform: translate(376px, 111px) scale(1, 1); }
-  29.917%, 32.223% { transform: translate(418px, 111px) scale(1, 1); }
-  34.273%, 36.579% { transform: translate(558px, 167px) scale(1, 1); }
-  38.629%, 40.935% { transform: translate(572px, 153px) scale(1, 1); }
-  42.985%, 45.291% { transform: translate(572px, 167px) scale(1, 1); }
-  47.341%, 49.648% { transform: translate(628px, 97px) scale(1, 1); }
-  51.698%, 54.004% { transform: translate(628px, 111px) scale(1, 1); }
-  56.054%, 58.360% { transform: translate(628px, 153px) scale(1, 1); }
-  60.410%, 62.716% { transform: translate(642px, 83px) scale(1, 1); }
-  64.766%, 67.072% { transform: translate(698px, 83px) scale(1, 1); }
-  69.122%, 71.429% { transform: translate(698px, 97px) scale(1, 1); }
-  73.479%, 75.785% { transform: translate(698px, 111px) scale(1, 1); }
-  77.835%, 80.141% { transform: translate(698px, 125px) scale(1, 1); }
-  82.383% { transform: translate(698px, 125px) scale(1, 1); }
-  86.227% { transform: translate(698px, 107px) scale(1, 1) rotate(-12deg); }
-  90.391% { transform: translate(698px, 125px) scale(1, 1); }
-  94.875%, 100% { transform: translate(250px, 139px) scale(1, 1); }
+  3.622%, 5.832% { transform: translate(250px, 139px) scale(1, 1); }
+  7.796%, 10.006% { transform: translate(278px, 111px) scale(1, 1); }
+  11.971%, 14.180% { transform: translate(362px, 153px) scale(1, 1); }
+  16.145%, 18.355% { transform: translate(376px, 83px) scale(1, 1); }
+  20.319%, 22.529% { transform: translate(376px, 97px) scale(1, 1); }
+  24.494%, 26.703% { transform: translate(376px, 111px) scale(1, 1); }
+  28.668%, 30.878% { transform: translate(418px, 111px) scale(1, 1); }
+  32.842%, 35.052% { transform: translate(558px, 167px) scale(1, 1); }
+  37.017%, 39.227% { transform: translate(572px, 153px) scale(1, 1); }
+  41.191%, 43.401% { transform: translate(572px, 167px) scale(1, 1); }
+  45.365%, 47.575% { transform: translate(628px, 97px) scale(1, 1); }
+  49.540%, 51.750% { transform: translate(628px, 111px) scale(1, 1); }
+  53.714%, 55.924% { transform: translate(628px, 153px) scale(1, 1); }
+  57.888%, 60.098% { transform: translate(642px, 83px) scale(1, 1); }
+  62.063%, 64.273% { transform: translate(698px, 83px) scale(1, 1); }
+  66.237%, 68.447% { transform: translate(698px, 97px) scale(1, 1); }
+  70.411%, 72.621% { transform: translate(698px, 111px) scale(1, 1); }
+  74.586%, 76.796% { transform: translate(698px, 125px) scale(1, 1); }
+  78.760%, 80.970% { transform: translate(712px, 125px) scale(1, 1); }
+  83.118% { transform: translate(712px, 125px) scale(1, 1); }
+  86.802% { transform: translate(712px, 107px) scale(1, 1) rotate(-12deg); }
+  90.792% { transform: translate(712px, 125px) scale(1, 1); }
+  95.089%, 100% { transform: translate(250px, 139px) scale(1, 1); }
 }
-.beluga-ship { animation: shipFlight 15.61s ease-in-out infinite; }
+.beluga-ship { animation: shipFlight 16.29s ease-in-out infinite; }
 
 
 @keyframes thrusterFlame {
@@ -67,597 +68,630 @@
 
 
 @keyframes ionBolt1 {
-  0%, 4.741% { opacity: 0; transform: translate(268px, 139px) scale(0.4); }
-  4.805% { opacity: 1; transform: translate(268px, 139px) scale(1.0); }
-  5.445% { opacity: 1; transform: translate(343px, 139px) scale(1.1); }
-  5.637%, 100% { opacity: 0; transform: translate(343px, 139px); }
+  0%, 4.543% { opacity: 0; transform: translate(268px, 139px) scale(0.4); }
+  4.604% { opacity: 1; transform: translate(268px, 139px) scale(1.0); }
+  5.218% { opacity: 1; transform: translate(343px, 139px) scale(1.1); }
+  5.402%, 100% { opacity: 0; transform: translate(343px, 139px); }
 }
-.bolt-1 { animation: ionBolt1 15.61s linear infinite; }
+.bolt-1 { animation: ionBolt1 16.29s linear infinite; }
 
 @keyframes reticleLock1 {
-  0%, 3.780% { opacity: 0; transform: translate(343px, 139px) scale(1.5) rotate(0deg); }
-  4.548%, 5.445% { opacity: 0.95; transform: translate(343px, 139px) scale(1.0) rotate(45deg); }
-  5.958%, 100% { opacity: 0; transform: translate(343px, 139px) scale(0.6) rotate(90deg); }
+  0%, 3.622% { opacity: 0; transform: translate(343px, 139px) scale(1.5) rotate(0deg); }
+  4.359%, 5.218% { opacity: 0.95; transform: translate(343px, 139px) scale(1.0) rotate(45deg); }
+  5.709%, 100% { opacity: 0; transform: translate(343px, 139px) scale(0.6) rotate(90deg); }
 }
-.reticle-1 { animation: reticleLock1 15.61s ease-out infinite; }
+.reticle-1 { animation: reticleLock1 16.29s ease-out infinite; }
 
 @keyframes pulseRing1 {
-  0%, 5.381% { opacity: 0; transform: translate(343px, 139px) scale(0.2); }
-  5.445% { opacity: 1; transform: translate(343px, 139px) scale(0.5); }
-  6.855% { opacity: 0; transform: translate(343px, 139px) scale(2.3); }
+  0%, 5.157% { opacity: 0; transform: translate(343px, 139px) scale(0.2); }
+  5.218% { opacity: 1; transform: translate(343px, 139px) scale(0.5); }
+  6.568% { opacity: 0; transform: translate(343px, 139px) scale(2.3); }
   100% { opacity: 0; }
 }
-.ring-1 { animation: pulseRing1 15.61s ease-out infinite; }
+.ring-1 { animation: pulseRing1 16.29s ease-out infinite; }
 
 @keyframes cellCharge1 {
-  0%, 5.445% { fill: #0C4A6E; stroke: none; }
-  5.573% { fill: #FFFFFF; stroke: #38BDF8; stroke-width: 1.5; }
-  6.214% { fill: #34D399; stroke: #A78BFA; stroke-width: 1.0; }
-  7.687%, 94.875% { fill: #131B2E; stroke: #263147; stroke-width: 0.5; }
-  96.156%, 100% { fill: #0C4A6E; stroke: none; }
+  0%, 5.218% { fill: #0C4A6E; stroke: none; }
+  5.341% { fill: #FFFFFF; stroke: #38BDF8; stroke-width: 1.5; }
+  5.955% { fill: #34D399; stroke: #A78BFA; stroke-width: 1.0; }
+  7.366%, 95.089% { fill: #131B2E; stroke: #263147; stroke-width: 0.5; }
+  96.317%, 100% { fill: #0C4A6E; stroke: none; }
 }
-.cell-1 { animation: cellCharge1 15.61s ease-out infinite; }
+.cell-1 { animation: cellCharge1 16.29s ease-out infinite; }
 
 
 @keyframes ionBolt2 {
-  0%, 9.097% { opacity: 0; transform: translate(296px, 111px) scale(0.4); }
-  9.161% { opacity: 1; transform: translate(296px, 111px) scale(1.0); }
-  9.801% { opacity: 1; transform: translate(371px, 111px) scale(1.1); }
-  9.994%, 100% { opacity: 0; transform: translate(371px, 111px); }
+  0%, 8.717% { opacity: 0; transform: translate(296px, 111px) scale(0.4); }
+  8.778% { opacity: 1; transform: translate(296px, 111px) scale(1.0); }
+  9.392% { opacity: 1; transform: translate(371px, 111px) scale(1.1); }
+  9.576%, 100% { opacity: 0; transform: translate(371px, 111px); }
 }
-.bolt-2 { animation: ionBolt2 15.61s linear infinite; }
+.bolt-2 { animation: ionBolt2 16.29s linear infinite; }
 
 @keyframes reticleLock2 {
-  0%, 8.136% { opacity: 0; transform: translate(371px, 111px) scale(1.5) rotate(0deg); }
-  8.905%, 9.801% { opacity: 0.95; transform: translate(371px, 111px) scale(1.0) rotate(45deg); }
-  10.314%, 100% { opacity: 0; transform: translate(371px, 111px) scale(0.6) rotate(90deg); }
+  0%, 7.796% { opacity: 0; transform: translate(371px, 111px) scale(1.5) rotate(0deg); }
+  8.533%, 9.392% { opacity: 0.95; transform: translate(371px, 111px) scale(1.0) rotate(45deg); }
+  9.883%, 100% { opacity: 0; transform: translate(371px, 111px) scale(0.6) rotate(90deg); }
 }
-.reticle-2 { animation: reticleLock2 15.61s ease-out infinite; }
+.reticle-2 { animation: reticleLock2 16.29s ease-out infinite; }
 
 @keyframes pulseRing2 {
-  0%, 9.737% { opacity: 0; transform: translate(371px, 111px) scale(0.2); }
-  9.801% { opacity: 1; transform: translate(371px, 111px) scale(0.5); }
-  11.211% { opacity: 0; transform: translate(371px, 111px) scale(2.3); }
+  0%, 9.331% { opacity: 0; transform: translate(371px, 111px) scale(0.2); }
+  9.392% { opacity: 1; transform: translate(371px, 111px) scale(0.5); }
+  10.743% { opacity: 0; transform: translate(371px, 111px) scale(2.3); }
   100% { opacity: 0; }
 }
-.ring-2 { animation: pulseRing2 15.61s ease-out infinite; }
+.ring-2 { animation: pulseRing2 16.29s ease-out infinite; }
 
 @keyframes cellCharge2 {
-  0%, 9.801% { fill: #0C4A6E; stroke: none; }
-  9.930% { fill: #FFFFFF; stroke: #38BDF8; stroke-width: 1.5; }
-  10.570% { fill: #34D399; stroke: #A78BFA; stroke-width: 1.0; }
-  12.044%, 94.875% { fill: #131B2E; stroke: #263147; stroke-width: 0.5; }
-  96.156%, 100% { fill: #0C4A6E; stroke: none; }
+  0%, 9.392% { fill: #0C4A6E; stroke: none; }
+  9.515% { fill: #FFFFFF; stroke: #38BDF8; stroke-width: 1.5; }
+  10.129% { fill: #34D399; stroke: #A78BFA; stroke-width: 1.0; }
+  11.541%, 95.089% { fill: #131B2E; stroke: #263147; stroke-width: 0.5; }
+  96.317%, 100% { fill: #0C4A6E; stroke: none; }
 }
-.cell-2 { animation: cellCharge2 15.61s ease-out infinite; }
+.cell-2 { animation: cellCharge2 16.29s ease-out infinite; }
 
 
 @keyframes ionBolt3 {
-  0%, 13.453% { opacity: 0; transform: translate(380px, 153px) scale(0.4); }
-  13.517% { opacity: 1; transform: translate(380px, 153px) scale(1.0); }
-  14.158% { opacity: 1; transform: translate(455px, 153px) scale(1.1); }
-  14.350%, 100% { opacity: 0; transform: translate(455px, 153px); }
+  0%, 12.891% { opacity: 0; transform: translate(380px, 153px) scale(0.4); }
+  12.953% { opacity: 1; transform: translate(380px, 153px) scale(1.0); }
+  13.567% { opacity: 1; transform: translate(455px, 153px) scale(1.1); }
+  13.751%, 100% { opacity: 0; transform: translate(455px, 153px); }
 }
-.bolt-3 { animation: ionBolt3 15.61s linear infinite; }
+.bolt-3 { animation: ionBolt3 16.29s linear infinite; }
 
 @keyframes reticleLock3 {
-  0%, 12.492% { opacity: 0; transform: translate(455px, 153px) scale(1.5) rotate(0deg); }
-  13.261%, 14.158% { opacity: 0.95; transform: translate(455px, 153px) scale(1.0) rotate(45deg); }
-  14.670%, 100% { opacity: 0; transform: translate(455px, 153px) scale(0.6) rotate(90deg); }
+  0%, 11.971% { opacity: 0; transform: translate(455px, 153px) scale(1.5) rotate(0deg); }
+  12.707%, 13.567% { opacity: 0.95; transform: translate(455px, 153px) scale(1.0) rotate(45deg); }
+  14.058%, 100% { opacity: 0; transform: translate(455px, 153px) scale(0.6) rotate(90deg); }
 }
-.reticle-3 { animation: reticleLock3 15.61s ease-out infinite; }
+.reticle-3 { animation: reticleLock3 16.29s ease-out infinite; }
 
 @keyframes pulseRing3 {
-  0%, 14.094% { opacity: 0; transform: translate(455px, 153px) scale(0.2); }
-  14.158% { opacity: 1; transform: translate(455px, 153px) scale(0.5); }
-  15.567% { opacity: 0; transform: translate(455px, 153px) scale(2.3); }
+  0%, 13.505% { opacity: 0; transform: translate(455px, 153px) scale(0.2); }
+  13.567% { opacity: 1; transform: translate(455px, 153px) scale(0.5); }
+  14.917% { opacity: 0; transform: translate(455px, 153px) scale(2.3); }
   100% { opacity: 0; }
 }
-.ring-3 { animation: pulseRing3 15.61s ease-out infinite; }
+.ring-3 { animation: pulseRing3 16.29s ease-out infinite; }
 
 @keyframes cellCharge3 {
-  0%, 14.158% { fill: #0C4A6E; stroke: none; }
-  14.286% { fill: #FFFFFF; stroke: #38BDF8; stroke-width: 1.5; }
-  14.926% { fill: #34D399; stroke: #A78BFA; stroke-width: 1.0; }
-  16.400%, 94.875% { fill: #131B2E; stroke: #263147; stroke-width: 0.5; }
-  96.156%, 100% { fill: #0C4A6E; stroke: none; }
+  0%, 13.567% { fill: #0C4A6E; stroke: none; }
+  13.689% { fill: #FFFFFF; stroke: #38BDF8; stroke-width: 1.5; }
+  14.303% { fill: #34D399; stroke: #A78BFA; stroke-width: 1.0; }
+  15.715%, 95.089% { fill: #131B2E; stroke: #263147; stroke-width: 0.5; }
+  96.317%, 100% { fill: #0C4A6E; stroke: none; }
 }
-.cell-3 { animation: cellCharge3 15.61s ease-out infinite; }
+.cell-3 { animation: cellCharge3 16.29s ease-out infinite; }
 
 
 @keyframes ionBolt4 {
-  0%, 17.809% { opacity: 0; transform: translate(394px, 83px) scale(0.4); }
-  17.873% { opacity: 1; transform: translate(394px, 83px) scale(1.0); }
-  18.514% { opacity: 1; transform: translate(469px, 83px) scale(1.1); }
-  18.706%, 100% { opacity: 0; transform: translate(469px, 83px); }
+  0%, 17.066% { opacity: 0; transform: translate(394px, 83px) scale(0.4); }
+  17.127% { opacity: 1; transform: translate(394px, 83px) scale(1.0); }
+  17.741% { opacity: 1; transform: translate(469px, 83px) scale(1.1); }
+  17.925%, 100% { opacity: 0; transform: translate(469px, 83px); }
 }
-.bolt-4 { animation: ionBolt4 15.61s linear infinite; }
+.bolt-4 { animation: ionBolt4 16.29s linear infinite; }
 
 @keyframes reticleLock4 {
-  0%, 16.848% { opacity: 0; transform: translate(469px, 83px) scale(1.5) rotate(0deg); }
-  17.617%, 18.514% { opacity: 0.95; transform: translate(469px, 83px) scale(1.0) rotate(45deg); }
-  19.026%, 100% { opacity: 0; transform: translate(469px, 83px) scale(0.6) rotate(90deg); }
+  0%, 16.145% { opacity: 0; transform: translate(469px, 83px) scale(1.5) rotate(0deg); }
+  16.882%, 17.741% { opacity: 0.95; transform: translate(469px, 83px) scale(1.0) rotate(45deg); }
+  18.232%, 100% { opacity: 0; transform: translate(469px, 83px) scale(0.6) rotate(90deg); }
 }
-.reticle-4 { animation: reticleLock4 15.61s ease-out infinite; }
+.reticle-4 { animation: reticleLock4 16.29s ease-out infinite; }
 
 @keyframes pulseRing4 {
-  0%, 18.450% { opacity: 0; transform: translate(469px, 83px) scale(0.2); }
-  18.514% { opacity: 1; transform: translate(469px, 83px) scale(0.5); }
-  19.923% { opacity: 0; transform: translate(469px, 83px) scale(2.3); }
+  0%, 17.680% { opacity: 0; transform: translate(469px, 83px) scale(0.2); }
+  17.741% { opacity: 1; transform: translate(469px, 83px) scale(0.5); }
+  19.091% { opacity: 0; transform: translate(469px, 83px) scale(2.3); }
   100% { opacity: 0; }
 }
-.ring-4 { animation: pulseRing4 15.61s ease-out infinite; }
+.ring-4 { animation: pulseRing4 16.29s ease-out infinite; }
 
 @keyframes cellCharge4 {
-  0%, 18.514% { fill: #0C4A6E; stroke: none; }
-  18.642% { fill: #FFFFFF; stroke: #38BDF8; stroke-width: 1.5; }
-  19.283% { fill: #34D399; stroke: #A78BFA; stroke-width: 1.0; }
-  20.756%, 94.875% { fill: #131B2E; stroke: #263147; stroke-width: 0.5; }
-  96.156%, 100% { fill: #0C4A6E; stroke: none; }
+  0%, 17.741% { fill: #0C4A6E; stroke: none; }
+  17.864% { fill: #FFFFFF; stroke: #38BDF8; stroke-width: 1.5; }
+  18.478% { fill: #34D399; stroke: #A78BFA; stroke-width: 1.0; }
+  19.890%, 95.089% { fill: #131B2E; stroke: #263147; stroke-width: 0.5; }
+  96.317%, 100% { fill: #0C4A6E; stroke: none; }
 }
-.cell-4 { animation: cellCharge4 15.61s ease-out infinite; }
+.cell-4 { animation: cellCharge4 16.29s ease-out infinite; }
 
 
 @keyframes ionBolt5 {
-  0%, 22.165% { opacity: 0; transform: translate(394px, 97px) scale(0.4); }
-  22.229% { opacity: 1; transform: translate(394px, 97px) scale(1.0); }
-  22.870% { opacity: 1; transform: translate(469px, 97px) scale(1.1); }
-  23.062%, 100% { opacity: 0; transform: translate(469px, 97px); }
+  0%, 21.240% { opacity: 0; transform: translate(394px, 97px) scale(0.4); }
+  21.301% { opacity: 1; transform: translate(394px, 97px) scale(1.0); }
+  21.915% { opacity: 1; transform: translate(469px, 97px) scale(1.1); }
+  22.099%, 100% { opacity: 0; transform: translate(469px, 97px); }
 }
-.bolt-5 { animation: ionBolt5 15.61s linear infinite; }
+.bolt-5 { animation: ionBolt5 16.29s linear infinite; }
 
 @keyframes reticleLock5 {
-  0%, 21.204% { opacity: 0; transform: translate(469px, 97px) scale(1.5) rotate(0deg); }
-  21.973%, 22.870% { opacity: 0.95; transform: translate(469px, 97px) scale(1.0) rotate(45deg); }
-  23.382%, 100% { opacity: 0; transform: translate(469px, 97px) scale(0.6) rotate(90deg); }
+  0%, 20.319% { opacity: 0; transform: translate(469px, 97px) scale(1.5) rotate(0deg); }
+  21.056%, 21.915% { opacity: 0.95; transform: translate(469px, 97px) scale(1.0) rotate(45deg); }
+  22.406%, 100% { opacity: 0; transform: translate(469px, 97px) scale(0.6) rotate(90deg); }
 }
-.reticle-5 { animation: reticleLock5 15.61s ease-out infinite; }
+.reticle-5 { animation: reticleLock5 16.29s ease-out infinite; }
 
 @keyframes pulseRing5 {
-  0%, 22.806% { opacity: 0; transform: translate(469px, 97px) scale(0.2); }
-  22.870% { opacity: 1; transform: translate(469px, 97px) scale(0.5); }
-  24.279% { opacity: 0; transform: translate(469px, 97px) scale(2.3); }
+  0%, 21.854% { opacity: 0; transform: translate(469px, 97px) scale(0.2); }
+  21.915% { opacity: 1; transform: translate(469px, 97px) scale(0.5); }
+  23.266% { opacity: 0; transform: translate(469px, 97px) scale(2.3); }
   100% { opacity: 0; }
 }
-.ring-5 { animation: pulseRing5 15.61s ease-out infinite; }
+.ring-5 { animation: pulseRing5 16.29s ease-out infinite; }
 
 @keyframes cellCharge5 {
-  0%, 22.870% { fill: #A78BFA; stroke: none; }
-  22.998% { fill: #FFFFFF; stroke: #38BDF8; stroke-width: 1.5; }
-  23.639% { fill: #34D399; stroke: #A78BFA; stroke-width: 1.0; }
-  25.112%, 94.875% { fill: #131B2E; stroke: #263147; stroke-width: 0.5; }
-  96.156%, 100% { fill: #A78BFA; stroke: none; }
+  0%, 21.915% { fill: #A78BFA; stroke: none; }
+  22.038% { fill: #FFFFFF; stroke: #38BDF8; stroke-width: 1.5; }
+  22.652% { fill: #34D399; stroke: #A78BFA; stroke-width: 1.0; }
+  24.064%, 95.089% { fill: #131B2E; stroke: #263147; stroke-width: 0.5; }
+  96.317%, 100% { fill: #A78BFA; stroke: none; }
 }
-.cell-5 { animation: cellCharge5 15.61s ease-out infinite; }
+.cell-5 { animation: cellCharge5 16.29s ease-out infinite; }
 
 
 @keyframes ionBolt6 {
-  0%, 26.521% { opacity: 0; transform: translate(394px, 111px) scale(0.4); }
-  26.586% { opacity: 1; transform: translate(394px, 111px) scale(1.0); }
-  27.226% { opacity: 1; transform: translate(469px, 111px) scale(1.1); }
-  27.418%, 100% { opacity: 0; transform: translate(469px, 111px); }
+  0%, 25.414% { opacity: 0; transform: translate(394px, 111px) scale(0.4); }
+  25.476% { opacity: 1; transform: translate(394px, 111px) scale(1.0); }
+  26.090% { opacity: 1; transform: translate(469px, 111px) scale(1.1); }
+  26.274%, 100% { opacity: 0; transform: translate(469px, 111px); }
 }
-.bolt-6 { animation: ionBolt6 15.61s linear infinite; }
+.bolt-6 { animation: ionBolt6 16.29s linear infinite; }
 
 @keyframes reticleLock6 {
-  0%, 25.561% { opacity: 0; transform: translate(469px, 111px) scale(1.5) rotate(0deg); }
-  26.329%, 27.226% { opacity: 0.95; transform: translate(469px, 111px) scale(1.0) rotate(45deg); }
-  27.739%, 100% { opacity: 0; transform: translate(469px, 111px) scale(0.6) rotate(90deg); }
+  0%, 24.494% { opacity: 0; transform: translate(469px, 111px) scale(1.5) rotate(0deg); }
+  25.230%, 26.090% { opacity: 0.95; transform: translate(469px, 111px) scale(1.0) rotate(45deg); }
+  26.581%, 100% { opacity: 0; transform: translate(469px, 111px) scale(0.6) rotate(90deg); }
 }
-.reticle-6 { animation: reticleLock6 15.61s ease-out infinite; }
+.reticle-6 { animation: reticleLock6 16.29s ease-out infinite; }
 
 @keyframes pulseRing6 {
-  0%, 27.162% { opacity: 0; transform: translate(469px, 111px) scale(0.2); }
-  27.226% { opacity: 1; transform: translate(469px, 111px) scale(0.5); }
-  28.635% { opacity: 0; transform: translate(469px, 111px) scale(2.3); }
+  0%, 26.028% { opacity: 0; transform: translate(469px, 111px) scale(0.2); }
+  26.090% { opacity: 1; transform: translate(469px, 111px) scale(0.5); }
+  27.440% { opacity: 0; transform: translate(469px, 111px) scale(2.3); }
   100% { opacity: 0; }
 }
-.ring-6 { animation: pulseRing6 15.61s ease-out infinite; }
+.ring-6 { animation: pulseRing6 16.29s ease-out infinite; }
 
 @keyframes cellCharge6 {
-  0%, 27.226% { fill: #0284C7; stroke: none; }
-  27.354% { fill: #FFFFFF; stroke: #38BDF8; stroke-width: 1.5; }
-  27.995% { fill: #34D399; stroke: #A78BFA; stroke-width: 1.0; }
-  29.468%, 94.875% { fill: #131B2E; stroke: #263147; stroke-width: 0.5; }
-  96.156%, 100% { fill: #0284C7; stroke: none; }
+  0%, 26.090% { fill: #0284C7; stroke: none; }
+  26.212% { fill: #FFFFFF; stroke: #38BDF8; stroke-width: 1.5; }
+  26.826% { fill: #34D399; stroke: #A78BFA; stroke-width: 1.0; }
+  28.238%, 95.089% { fill: #131B2E; stroke: #263147; stroke-width: 0.5; }
+  96.317%, 100% { fill: #0284C7; stroke: none; }
 }
-.cell-6 { animation: cellCharge6 15.61s ease-out infinite; }
+.cell-6 { animation: cellCharge6 16.29s ease-out infinite; }
 
 
 @keyframes ionBolt7 {
-  0%, 30.878% { opacity: 0; transform: translate(436px, 111px) scale(0.4); }
-  30.942% { opacity: 1; transform: translate(436px, 111px) scale(1.0); }
-  31.582% { opacity: 1; transform: translate(511px, 111px) scale(1.1); }
-  31.775%, 100% { opacity: 0; transform: translate(511px, 111px); }
+  0%, 29.589% { opacity: 0; transform: translate(436px, 111px) scale(0.4); }
+  29.650% { opacity: 1; transform: translate(436px, 111px) scale(1.0); }
+  30.264% { opacity: 1; transform: translate(511px, 111px) scale(1.1); }
+  30.448%, 100% { opacity: 0; transform: translate(511px, 111px); }
 }
-.bolt-7 { animation: ionBolt7 15.61s linear infinite; }
+.bolt-7 { animation: ionBolt7 16.29s linear infinite; }
 
 @keyframes reticleLock7 {
-  0%, 29.917% { opacity: 0; transform: translate(511px, 111px) scale(1.5) rotate(0deg); }
-  30.685%, 31.582% { opacity: 0.95; transform: translate(511px, 111px) scale(1.0) rotate(45deg); }
-  32.095%, 100% { opacity: 0; transform: translate(511px, 111px) scale(0.6) rotate(90deg); }
+  0%, 28.668% { opacity: 0; transform: translate(511px, 111px) scale(1.5) rotate(0deg); }
+  29.405%, 30.264% { opacity: 0.95; transform: translate(511px, 111px) scale(1.0) rotate(45deg); }
+  30.755%, 100% { opacity: 0; transform: translate(511px, 111px) scale(0.6) rotate(90deg); }
 }
-.reticle-7 { animation: reticleLock7 15.61s ease-out infinite; }
+.reticle-7 { animation: reticleLock7 16.29s ease-out infinite; }
 
 @keyframes pulseRing7 {
-  0%, 31.518% { opacity: 0; transform: translate(511px, 111px) scale(0.2); }
-  31.582% { opacity: 1; transform: translate(511px, 111px) scale(0.5); }
-  32.992% { opacity: 0; transform: translate(511px, 111px) scale(2.3); }
+  0%, 30.203% { opacity: 0; transform: translate(511px, 111px) scale(0.2); }
+  30.264% { opacity: 1; transform: translate(511px, 111px) scale(0.5); }
+  31.614% { opacity: 0; transform: translate(511px, 111px) scale(2.3); }
   100% { opacity: 0; }
 }
-.ring-7 { animation: pulseRing7 15.61s ease-out infinite; }
+.ring-7 { animation: pulseRing7 16.29s ease-out infinite; }
 
 @keyframes cellCharge7 {
-  0%, 31.582% { fill: #0C4A6E; stroke: none; }
-  31.710% { fill: #FFFFFF; stroke: #38BDF8; stroke-width: 1.5; }
-  32.351% { fill: #34D399; stroke: #A78BFA; stroke-width: 1.0; }
-  33.824%, 94.875% { fill: #131B2E; stroke: #263147; stroke-width: 0.5; }
-  96.156%, 100% { fill: #0C4A6E; stroke: none; }
+  0%, 30.264% { fill: #0C4A6E; stroke: none; }
+  30.387% { fill: #FFFFFF; stroke: #38BDF8; stroke-width: 1.5; }
+  31.001% { fill: #34D399; stroke: #A78BFA; stroke-width: 1.0; }
+  32.413%, 95.089% { fill: #131B2E; stroke: #263147; stroke-width: 0.5; }
+  96.317%, 100% { fill: #0C4A6E; stroke: none; }
 }
-.cell-7 { animation: cellCharge7 15.61s ease-out infinite; }
+.cell-7 { animation: cellCharge7 16.29s ease-out infinite; }
 
 
 @keyframes ionBolt8 {
-  0%, 35.234% { opacity: 0; transform: translate(576px, 167px) scale(0.4); }
-  35.298% { opacity: 1; transform: translate(576px, 167px) scale(1.0); }
-  35.939% { opacity: 1; transform: translate(651px, 167px) scale(1.1); }
-  36.131%, 100% { opacity: 0; transform: translate(651px, 167px); }
+  0%, 33.763% { opacity: 0; transform: translate(576px, 167px) scale(0.4); }
+  33.824% { opacity: 1; transform: translate(576px, 167px) scale(1.0); }
+  34.438% { opacity: 1; transform: translate(651px, 167px) scale(1.1); }
+  34.622%, 100% { opacity: 0; transform: translate(651px, 167px); }
 }
-.bolt-8 { animation: ionBolt8 15.61s linear infinite; }
+.bolt-8 { animation: ionBolt8 16.29s linear infinite; }
 
 @keyframes reticleLock8 {
-  0%, 34.273% { opacity: 0; transform: translate(651px, 167px) scale(1.5) rotate(0deg); }
-  35.042%, 35.939% { opacity: 0.95; transform: translate(651px, 167px) scale(1.0) rotate(45deg); }
-  36.451%, 100% { opacity: 0; transform: translate(651px, 167px) scale(0.6) rotate(90deg); }
+  0%, 32.842% { opacity: 0; transform: translate(651px, 167px) scale(1.5) rotate(0deg); }
+  33.579%, 34.438% { opacity: 0.95; transform: translate(651px, 167px) scale(1.0) rotate(45deg); }
+  34.929%, 100% { opacity: 0; transform: translate(651px, 167px) scale(0.6) rotate(90deg); }
 }
-.reticle-8 { animation: reticleLock8 15.61s ease-out infinite; }
+.reticle-8 { animation: reticleLock8 16.29s ease-out infinite; }
 
 @keyframes pulseRing8 {
-  0%, 35.874% { opacity: 0; transform: translate(651px, 167px) scale(0.2); }
-  35.939% { opacity: 1; transform: translate(651px, 167px) scale(0.5); }
-  37.348% { opacity: 0; transform: translate(651px, 167px) scale(2.3); }
+  0%, 34.377% { opacity: 0; transform: translate(651px, 167px) scale(0.2); }
+  34.438% { opacity: 1; transform: translate(651px, 167px) scale(0.5); }
+  35.789% { opacity: 0; transform: translate(651px, 167px) scale(2.3); }
   100% { opacity: 0; }
 }
-.ring-8 { animation: pulseRing8 15.61s ease-out infinite; }
+.ring-8 { animation: pulseRing8 16.29s ease-out infinite; }
 
 @keyframes cellCharge8 {
-  0%, 35.939% { fill: #0C4A6E; stroke: none; }
-  36.067% { fill: #FFFFFF; stroke: #38BDF8; stroke-width: 1.5; }
-  36.707% { fill: #34D399; stroke: #A78BFA; stroke-width: 1.0; }
-  38.181%, 94.875% { fill: #131B2E; stroke: #263147; stroke-width: 0.5; }
-  96.156%, 100% { fill: #0C4A6E; stroke: none; }
+  0%, 34.438% { fill: #0C4A6E; stroke: none; }
+  34.561% { fill: #FFFFFF; stroke: #38BDF8; stroke-width: 1.5; }
+  35.175% { fill: #34D399; stroke: #A78BFA; stroke-width: 1.0; }
+  36.587%, 95.089% { fill: #131B2E; stroke: #263147; stroke-width: 0.5; }
+  96.317%, 100% { fill: #0C4A6E; stroke: none; }
 }
-.cell-8 { animation: cellCharge8 15.61s ease-out infinite; }
+.cell-8 { animation: cellCharge8 16.29s ease-out infinite; }
 
 
 @keyframes ionBolt9 {
-  0%, 39.590% { opacity: 0; transform: translate(590px, 153px) scale(0.4); }
-  39.654% { opacity: 1; transform: translate(590px, 153px) scale(1.0); }
-  40.295% { opacity: 1; transform: translate(665px, 153px) scale(1.1); }
-  40.487%, 100% { opacity: 0; transform: translate(665px, 153px); }
+  0%, 37.937% { opacity: 0; transform: translate(590px, 153px) scale(0.4); }
+  37.999% { opacity: 1; transform: translate(590px, 153px) scale(1.0); }
+  38.613% { opacity: 1; transform: translate(665px, 153px) scale(1.1); }
+  38.797%, 100% { opacity: 0; transform: translate(665px, 153px); }
 }
-.bolt-9 { animation: ionBolt9 15.61s linear infinite; }
+.bolt-9 { animation: ionBolt9 16.29s linear infinite; }
 
 @keyframes reticleLock9 {
-  0%, 38.629% { opacity: 0; transform: translate(665px, 153px) scale(1.5) rotate(0deg); }
-  39.398%, 40.295% { opacity: 0.95; transform: translate(665px, 153px) scale(1.0) rotate(45deg); }
-  40.807%, 100% { opacity: 0; transform: translate(665px, 153px) scale(0.6) rotate(90deg); }
+  0%, 37.017% { opacity: 0; transform: translate(665px, 153px) scale(1.5) rotate(0deg); }
+  37.753%, 38.613% { opacity: 0.95; transform: translate(665px, 153px) scale(1.0) rotate(45deg); }
+  39.104%, 100% { opacity: 0; transform: translate(665px, 153px) scale(0.6) rotate(90deg); }
 }
-.reticle-9 { animation: reticleLock9 15.61s ease-out infinite; }
+.reticle-9 { animation: reticleLock9 16.29s ease-out infinite; }
 
 @keyframes pulseRing9 {
-  0%, 40.231% { opacity: 0; transform: translate(665px, 153px) scale(0.2); }
-  40.295% { opacity: 1; transform: translate(665px, 153px) scale(0.5); }
-  41.704% { opacity: 0; transform: translate(665px, 153px) scale(2.3); }
+  0%, 38.551% { opacity: 0; transform: translate(665px, 153px) scale(0.2); }
+  38.613% { opacity: 1; transform: translate(665px, 153px) scale(0.5); }
+  39.963% { opacity: 0; transform: translate(665px, 153px) scale(2.3); }
   100% { opacity: 0; }
 }
-.ring-9 { animation: pulseRing9 15.61s ease-out infinite; }
+.ring-9 { animation: pulseRing9 16.29s ease-out infinite; }
 
 @keyframes cellCharge9 {
-  0%, 40.295% { fill: #0C4A6E; stroke: none; }
-  40.423% { fill: #FFFFFF; stroke: #38BDF8; stroke-width: 1.5; }
-  41.063% { fill: #34D399; stroke: #A78BFA; stroke-width: 1.0; }
-  42.537%, 94.875% { fill: #131B2E; stroke: #263147; stroke-width: 0.5; }
-  96.156%, 100% { fill: #0C4A6E; stroke: none; }
+  0%, 38.613% { fill: #0C4A6E; stroke: none; }
+  38.735% { fill: #FFFFFF; stroke: #38BDF8; stroke-width: 1.5; }
+  39.349% { fill: #34D399; stroke: #A78BFA; stroke-width: 1.0; }
+  40.761%, 95.089% { fill: #131B2E; stroke: #263147; stroke-width: 0.5; }
+  96.317%, 100% { fill: #0C4A6E; stroke: none; }
 }
-.cell-9 { animation: cellCharge9 15.61s ease-out infinite; }
+.cell-9 { animation: cellCharge9 16.29s ease-out infinite; }
 
 
 @keyframes ionBolt10 {
-  0%, 43.946% { opacity: 0; transform: translate(590px, 167px) scale(0.4); }
-  44.010% { opacity: 1; transform: translate(590px, 167px) scale(1.0); }
-  44.651% { opacity: 1; transform: translate(665px, 167px) scale(1.1); }
-  44.843%, 100% { opacity: 0; transform: translate(665px, 167px); }
+  0%, 42.112% { opacity: 0; transform: translate(590px, 167px) scale(0.4); }
+  42.173% { opacity: 1; transform: translate(590px, 167px) scale(1.0); }
+  42.787% { opacity: 1; transform: translate(665px, 167px) scale(1.1); }
+  42.971%, 100% { opacity: 0; transform: translate(665px, 167px); }
 }
-.bolt-10 { animation: ionBolt10 15.61s linear infinite; }
+.bolt-10 { animation: ionBolt10 16.29s linear infinite; }
 
 @keyframes reticleLock10 {
-  0%, 42.985% { opacity: 0; transform: translate(665px, 167px) scale(1.5) rotate(0deg); }
-  43.754%, 44.651% { opacity: 0.95; transform: translate(665px, 167px) scale(1.0) rotate(45deg); }
-  45.163%, 100% { opacity: 0; transform: translate(665px, 167px) scale(0.6) rotate(90deg); }
+  0%, 41.191% { opacity: 0; transform: translate(665px, 167px) scale(1.5) rotate(0deg); }
+  41.928%, 42.787% { opacity: 0.95; transform: translate(665px, 167px) scale(1.0) rotate(45deg); }
+  43.278%, 100% { opacity: 0; transform: translate(665px, 167px) scale(0.6) rotate(90deg); }
 }
-.reticle-10 { animation: reticleLock10 15.61s ease-out infinite; }
+.reticle-10 { animation: reticleLock10 16.29s ease-out infinite; }
 
 @keyframes pulseRing10 {
-  0%, 44.587% { opacity: 0; transform: translate(665px, 167px) scale(0.2); }
-  44.651% { opacity: 1; transform: translate(665px, 167px) scale(0.5); }
-  46.060% { opacity: 0; transform: translate(665px, 167px) scale(2.3); }
+  0%, 42.726% { opacity: 0; transform: translate(665px, 167px) scale(0.2); }
+  42.787% { opacity: 1; transform: translate(665px, 167px) scale(0.5); }
+  44.138% { opacity: 0; transform: translate(665px, 167px) scale(2.3); }
   100% { opacity: 0; }
 }
-.ring-10 { animation: pulseRing10 15.61s ease-out infinite; }
+.ring-10 { animation: pulseRing10 16.29s ease-out infinite; }
 
 @keyframes cellCharge10 {
-  0%, 44.651% { fill: #0C4A6E; stroke: none; }
-  44.779% { fill: #FFFFFF; stroke: #38BDF8; stroke-width: 1.5; }
-  45.420% { fill: #34D399; stroke: #A78BFA; stroke-width: 1.0; }
-  46.893%, 94.875% { fill: #131B2E; stroke: #263147; stroke-width: 0.5; }
-  96.156%, 100% { fill: #0C4A6E; stroke: none; }
+  0%, 42.787% { fill: #0C4A6E; stroke: none; }
+  42.910% { fill: #FFFFFF; stroke: #38BDF8; stroke-width: 1.5; }
+  43.524% { fill: #34D399; stroke: #A78BFA; stroke-width: 1.0; }
+  44.936%, 95.089% { fill: #131B2E; stroke: #263147; stroke-width: 0.5; }
+  96.317%, 100% { fill: #0C4A6E; stroke: none; }
 }
-.cell-10 { animation: cellCharge10 15.61s ease-out infinite; }
+.cell-10 { animation: cellCharge10 16.29s ease-out infinite; }
 
 
 @keyframes ionBolt11 {
-  0%, 48.302% { opacity: 0; transform: translate(646px, 97px) scale(0.4); }
-  48.366% { opacity: 1; transform: translate(646px, 97px) scale(1.0); }
-  49.007% { opacity: 1; transform: translate(721px, 97px) scale(1.1); }
-  49.199%, 100% { opacity: 0; transform: translate(721px, 97px); }
+  0%, 46.286% { opacity: 0; transform: translate(646px, 97px) scale(0.4); }
+  46.347% { opacity: 1; transform: translate(646px, 97px) scale(1.0); }
+  46.961% { opacity: 1; transform: translate(721px, 97px) scale(1.1); }
+  47.145%, 100% { opacity: 0; transform: translate(721px, 97px); }
 }
-.bolt-11 { animation: ionBolt11 15.61s linear infinite; }
+.bolt-11 { animation: ionBolt11 16.29s linear infinite; }
 
 @keyframes reticleLock11 {
-  0%, 47.341% { opacity: 0; transform: translate(721px, 97px) scale(1.5) rotate(0deg); }
-  48.110%, 49.007% { opacity: 0.95; transform: translate(721px, 97px) scale(1.0) rotate(45deg); }
-  49.520%, 100% { opacity: 0; transform: translate(721px, 97px) scale(0.6) rotate(90deg); }
+  0%, 45.365% { opacity: 0; transform: translate(721px, 97px) scale(1.5) rotate(0deg); }
+  46.102%, 46.961% { opacity: 0.95; transform: translate(721px, 97px) scale(1.0) rotate(45deg); }
+  47.452%, 100% { opacity: 0; transform: translate(721px, 97px) scale(0.6) rotate(90deg); }
 }
-.reticle-11 { animation: reticleLock11 15.61s ease-out infinite; }
+.reticle-11 { animation: reticleLock11 16.29s ease-out infinite; }
 
 @keyframes pulseRing11 {
-  0%, 48.943% { opacity: 0; transform: translate(721px, 97px) scale(0.2); }
-  49.007% { opacity: 1; transform: translate(721px, 97px) scale(0.5); }
-  50.416% { opacity: 0; transform: translate(721px, 97px) scale(2.3); }
+  0%, 46.900% { opacity: 0; transform: translate(721px, 97px) scale(0.2); }
+  46.961% { opacity: 1; transform: translate(721px, 97px) scale(0.5); }
+  48.312% { opacity: 0; transform: translate(721px, 97px) scale(2.3); }
   100% { opacity: 0; }
 }
-.ring-11 { animation: pulseRing11 15.61s ease-out infinite; }
+.ring-11 { animation: pulseRing11 16.29s ease-out infinite; }
 
 @keyframes cellCharge11 {
-  0%, 49.007% { fill: #0C4A6E; stroke: none; }
-  49.135% { fill: #FFFFFF; stroke: #38BDF8; stroke-width: 1.5; }
-  49.776% { fill: #34D399; stroke: #A78BFA; stroke-width: 1.0; }
-  51.249%, 94.875% { fill: #131B2E; stroke: #263147; stroke-width: 0.5; }
-  96.156%, 100% { fill: #0C4A6E; stroke: none; }
+  0%, 46.961% { fill: #0C4A6E; stroke: none; }
+  47.084% { fill: #FFFFFF; stroke: #38BDF8; stroke-width: 1.5; }
+  47.698% { fill: #34D399; stroke: #A78BFA; stroke-width: 1.0; }
+  49.110%, 95.089% { fill: #131B2E; stroke: #263147; stroke-width: 0.5; }
+  96.317%, 100% { fill: #0C4A6E; stroke: none; }
 }
-.cell-11 { animation: cellCharge11 15.61s ease-out infinite; }
+.cell-11 { animation: cellCharge11 16.29s ease-out infinite; }
 
 
 @keyframes ionBolt12 {
-  0%, 52.659% { opacity: 0; transform: translate(646px, 111px) scale(0.4); }
-  52.723% { opacity: 1; transform: translate(646px, 111px) scale(1.0); }
-  53.363% { opacity: 1; transform: translate(721px, 111px) scale(1.1); }
-  53.555%, 100% { opacity: 0; transform: translate(721px, 111px); }
+  0%, 50.460% { opacity: 0; transform: translate(646px, 111px) scale(0.4); }
+  50.522% { opacity: 1; transform: translate(646px, 111px) scale(1.0); }
+  51.136% { opacity: 1; transform: translate(721px, 111px) scale(1.1); }
+  51.320%, 100% { opacity: 0; transform: translate(721px, 111px); }
 }
-.bolt-12 { animation: ionBolt12 15.61s linear infinite; }
+.bolt-12 { animation: ionBolt12 16.29s linear infinite; }
 
 @keyframes reticleLock12 {
-  0%, 51.698% { opacity: 0; transform: translate(721px, 111px) scale(1.5) rotate(0deg); }
-  52.466%, 53.363% { opacity: 0.95; transform: translate(721px, 111px) scale(1.0) rotate(45deg); }
-  53.876%, 100% { opacity: 0; transform: translate(721px, 111px) scale(0.6) rotate(90deg); }
+  0%, 49.540% { opacity: 0; transform: translate(721px, 111px) scale(1.5) rotate(0deg); }
+  50.276%, 51.136% { opacity: 0.95; transform: translate(721px, 111px) scale(1.0) rotate(45deg); }
+  51.627%, 100% { opacity: 0; transform: translate(721px, 111px) scale(0.6) rotate(90deg); }
 }
-.reticle-12 { animation: reticleLock12 15.61s ease-out infinite; }
+.reticle-12 { animation: reticleLock12 16.29s ease-out infinite; }
 
 @keyframes pulseRing12 {
-  0%, 53.299% { opacity: 0; transform: translate(721px, 111px) scale(0.2); }
-  53.363% { opacity: 1; transform: translate(721px, 111px) scale(0.5); }
-  54.773% { opacity: 0; transform: translate(721px, 111px) scale(2.3); }
+  0%, 51.074% { opacity: 0; transform: translate(721px, 111px) scale(0.2); }
+  51.136% { opacity: 1; transform: translate(721px, 111px) scale(0.5); }
+  52.486% { opacity: 0; transform: translate(721px, 111px) scale(2.3); }
   100% { opacity: 0; }
 }
-.ring-12 { animation: pulseRing12 15.61s ease-out infinite; }
+.ring-12 { animation: pulseRing12 16.29s ease-out infinite; }
 
 @keyframes cellCharge12 {
-  0%, 53.363% { fill: #38BDF8; stroke: none; }
-  53.491% { fill: #FFFFFF; stroke: #38BDF8; stroke-width: 1.5; }
-  54.132% { fill: #34D399; stroke: #A78BFA; stroke-width: 1.0; }
-  55.605%, 94.875% { fill: #131B2E; stroke: #263147; stroke-width: 0.5; }
-  96.156%, 100% { fill: #38BDF8; stroke: none; }
+  0%, 51.136% { fill: #38BDF8; stroke: none; }
+  51.258% { fill: #FFFFFF; stroke: #38BDF8; stroke-width: 1.5; }
+  51.872% { fill: #34D399; stroke: #A78BFA; stroke-width: 1.0; }
+  53.284%, 95.089% { fill: #131B2E; stroke: #263147; stroke-width: 0.5; }
+  96.317%, 100% { fill: #38BDF8; stroke: none; }
 }
-.cell-12 { animation: cellCharge12 15.61s ease-out infinite; }
+.cell-12 { animation: cellCharge12 16.29s ease-out infinite; }
 
 
 @keyframes ionBolt13 {
-  0%, 57.015% { opacity: 0; transform: translate(646px, 153px) scale(0.4); }
-  57.079% { opacity: 1; transform: translate(646px, 153px) scale(1.0); }
-  57.719% { opacity: 1; transform: translate(721px, 153px) scale(1.1); }
-  57.912%, 100% { opacity: 0; transform: translate(721px, 153px); }
+  0%, 54.635% { opacity: 0; transform: translate(646px, 153px) scale(0.4); }
+  54.696% { opacity: 1; transform: translate(646px, 153px) scale(1.0); }
+  55.310% { opacity: 1; transform: translate(721px, 153px) scale(1.1); }
+  55.494%, 100% { opacity: 0; transform: translate(721px, 153px); }
 }
-.bolt-13 { animation: ionBolt13 15.61s linear infinite; }
+.bolt-13 { animation: ionBolt13 16.29s linear infinite; }
 
 @keyframes reticleLock13 {
-  0%, 56.054% { opacity: 0; transform: translate(721px, 153px) scale(1.5) rotate(0deg); }
-  56.823%, 57.719% { opacity: 0.95; transform: translate(721px, 153px) scale(1.0) rotate(45deg); }
-  58.232%, 100% { opacity: 0; transform: translate(721px, 153px) scale(0.6) rotate(90deg); }
+  0%, 53.714% { opacity: 0; transform: translate(721px, 153px) scale(1.5) rotate(0deg); }
+  54.451%, 55.310% { opacity: 0.95; transform: translate(721px, 153px) scale(1.0) rotate(45deg); }
+  55.801%, 100% { opacity: 0; transform: translate(721px, 153px) scale(0.6) rotate(90deg); }
 }
-.reticle-13 { animation: reticleLock13 15.61s ease-out infinite; }
+.reticle-13 { animation: reticleLock13 16.29s ease-out infinite; }
 
 @keyframes pulseRing13 {
-  0%, 57.655% { opacity: 0; transform: translate(721px, 153px) scale(0.2); }
-  57.719% { opacity: 1; transform: translate(721px, 153px) scale(0.5); }
-  59.129% { opacity: 0; transform: translate(721px, 153px) scale(2.3); }
+  0%, 55.249% { opacity: 0; transform: translate(721px, 153px) scale(0.2); }
+  55.310% { opacity: 1; transform: translate(721px, 153px) scale(0.5); }
+  56.661% { opacity: 0; transform: translate(721px, 153px) scale(2.3); }
   100% { opacity: 0; }
 }
-.ring-13 { animation: pulseRing13 15.61s ease-out infinite; }
+.ring-13 { animation: pulseRing13 16.29s ease-out infinite; }
 
 @keyframes cellCharge13 {
-  0%, 57.719% { fill: #0C4A6E; stroke: none; }
-  57.848% { fill: #FFFFFF; stroke: #38BDF8; stroke-width: 1.5; }
-  58.488% { fill: #34D399; stroke: #A78BFA; stroke-width: 1.0; }
-  59.962%, 94.875% { fill: #131B2E; stroke: #263147; stroke-width: 0.5; }
-  96.156%, 100% { fill: #0C4A6E; stroke: none; }
+  0%, 55.310% { fill: #0C4A6E; stroke: none; }
+  55.433% { fill: #FFFFFF; stroke: #38BDF8; stroke-width: 1.5; }
+  56.047% { fill: #34D399; stroke: #A78BFA; stroke-width: 1.0; }
+  57.459%, 95.089% { fill: #131B2E; stroke: #263147; stroke-width: 0.5; }
+  96.317%, 100% { fill: #0C4A6E; stroke: none; }
 }
-.cell-13 { animation: cellCharge13 15.61s ease-out infinite; }
+.cell-13 { animation: cellCharge13 16.29s ease-out infinite; }
 
 
 @keyframes ionBolt14 {
-  0%, 61.371% { opacity: 0; transform: translate(660px, 83px) scale(0.4); }
-  61.435% { opacity: 1; transform: translate(660px, 83px) scale(1.0); }
-  62.076% { opacity: 1; transform: translate(735px, 83px) scale(1.1); }
-  62.268%, 100% { opacity: 0; transform: translate(735px, 83px); }
+  0%, 58.809% { opacity: 0; transform: translate(660px, 83px) scale(0.4); }
+  58.870% { opacity: 1; transform: translate(660px, 83px) scale(1.0); }
+  59.484% { opacity: 1; transform: translate(735px, 83px) scale(1.1); }
+  59.669%, 100% { opacity: 0; transform: translate(735px, 83px); }
 }
-.bolt-14 { animation: ionBolt14 15.61s linear infinite; }
+.bolt-14 { animation: ionBolt14 16.29s linear infinite; }
 
 @keyframes reticleLock14 {
-  0%, 60.410% { opacity: 0; transform: translate(735px, 83px) scale(1.5) rotate(0deg); }
-  61.179%, 62.076% { opacity: 0.95; transform: translate(735px, 83px) scale(1.0) rotate(45deg); }
-  62.588%, 100% { opacity: 0; transform: translate(735px, 83px) scale(0.6) rotate(90deg); }
+  0%, 57.888% { opacity: 0; transform: translate(735px, 83px) scale(1.5) rotate(0deg); }
+  58.625%, 59.484% { opacity: 0.95; transform: translate(735px, 83px) scale(1.0) rotate(45deg); }
+  59.975%, 100% { opacity: 0; transform: translate(735px, 83px) scale(0.6) rotate(90deg); }
 }
-.reticle-14 { animation: reticleLock14 15.61s ease-out infinite; }
+.reticle-14 { animation: reticleLock14 16.29s ease-out infinite; }
 
 @keyframes pulseRing14 {
-  0%, 62.012% { opacity: 0; transform: translate(735px, 83px) scale(0.2); }
-  62.076% { opacity: 1; transform: translate(735px, 83px) scale(0.5); }
-  63.485% { opacity: 0; transform: translate(735px, 83px) scale(2.3); }
+  0%, 59.423% { opacity: 0; transform: translate(735px, 83px) scale(0.2); }
+  59.484% { opacity: 1; transform: translate(735px, 83px) scale(0.5); }
+  60.835% { opacity: 0; transform: translate(735px, 83px) scale(2.3); }
   100% { opacity: 0; }
 }
-.ring-14 { animation: pulseRing14 15.61s ease-out infinite; }
+.ring-14 { animation: pulseRing14 16.29s ease-out infinite; }
 
 @keyframes cellCharge14 {
-  0%, 62.076% { fill: #0C4A6E; stroke: none; }
-  62.204% { fill: #FFFFFF; stroke: #38BDF8; stroke-width: 1.5; }
-  62.844% { fill: #34D399; stroke: #A78BFA; stroke-width: 1.0; }
-  64.318%, 94.875% { fill: #131B2E; stroke: #263147; stroke-width: 0.5; }
-  96.156%, 100% { fill: #0C4A6E; stroke: none; }
+  0%, 59.484% { fill: #0C4A6E; stroke: none; }
+  59.607% { fill: #FFFFFF; stroke: #38BDF8; stroke-width: 1.5; }
+  60.221% { fill: #34D399; stroke: #A78BFA; stroke-width: 1.0; }
+  61.633%, 95.089% { fill: #131B2E; stroke: #263147; stroke-width: 0.5; }
+  96.317%, 100% { fill: #0C4A6E; stroke: none; }
 }
-.cell-14 { animation: cellCharge14 15.61s ease-out infinite; }
+.cell-14 { animation: cellCharge14 16.29s ease-out infinite; }
 
 
 @keyframes ionBolt15 {
-  0%, 65.727% { opacity: 0; transform: translate(716px, 83px) scale(0.4); }
-  65.791% { opacity: 1; transform: translate(716px, 83px) scale(1.0); }
-  66.432% { opacity: 1; transform: translate(791px, 83px) scale(1.1); }
-  66.624%, 100% { opacity: 0; transform: translate(791px, 83px); }
+  0%, 62.983% { opacity: 0; transform: translate(716px, 83px) scale(0.4); }
+  63.045% { opacity: 1; transform: translate(716px, 83px) scale(1.0); }
+  63.659% { opacity: 1; transform: translate(791px, 83px) scale(1.1); }
+  63.843%, 100% { opacity: 0; transform: translate(791px, 83px); }
 }
-.bolt-15 { animation: ionBolt15 15.61s linear infinite; }
+.bolt-15 { animation: ionBolt15 16.29s linear infinite; }
 
 @keyframes reticleLock15 {
-  0%, 64.766% { opacity: 0; transform: translate(791px, 83px) scale(1.5) rotate(0deg); }
-  65.535%, 66.432% { opacity: 0.95; transform: translate(791px, 83px) scale(1.0) rotate(45deg); }
-  66.944%, 100% { opacity: 0; transform: translate(791px, 83px) scale(0.6) rotate(90deg); }
+  0%, 62.063% { opacity: 0; transform: translate(791px, 83px) scale(1.5) rotate(0deg); }
+  62.799%, 63.659% { opacity: 0.95; transform: translate(791px, 83px) scale(1.0) rotate(45deg); }
+  64.150%, 100% { opacity: 0; transform: translate(791px, 83px) scale(0.6) rotate(90deg); }
 }
-.reticle-15 { animation: reticleLock15 15.61s ease-out infinite; }
+.reticle-15 { animation: reticleLock15 16.29s ease-out infinite; }
 
 @keyframes pulseRing15 {
-  0%, 66.368% { opacity: 0; transform: translate(791px, 83px) scale(0.2); }
-  66.432% { opacity: 1; transform: translate(791px, 83px) scale(0.5); }
-  67.841% { opacity: 0; transform: translate(791px, 83px) scale(2.3); }
+  0%, 63.597% { opacity: 0; transform: translate(791px, 83px) scale(0.2); }
+  63.659% { opacity: 1; transform: translate(791px, 83px) scale(0.5); }
+  65.009% { opacity: 0; transform: translate(791px, 83px) scale(2.3); }
   100% { opacity: 0; }
 }
-.ring-15 { animation: pulseRing15 15.61s ease-out infinite; }
+.ring-15 { animation: pulseRing15 16.29s ease-out infinite; }
 
 @keyframes cellCharge15 {
-  0%, 66.432% { fill: #38BDF8; stroke: none; }
-  66.560% { fill: #FFFFFF; stroke: #38BDF8; stroke-width: 1.5; }
-  67.201% { fill: #34D399; stroke: #A78BFA; stroke-width: 1.0; }
-  68.674%, 94.875% { fill: #131B2E; stroke: #263147; stroke-width: 0.5; }
-  96.156%, 100% { fill: #38BDF8; stroke: none; }
+  0%, 63.659% { fill: #38BDF8; stroke: none; }
+  63.781% { fill: #FFFFFF; stroke: #38BDF8; stroke-width: 1.5; }
+  64.395% { fill: #34D399; stroke: #A78BFA; stroke-width: 1.0; }
+  65.807%, 95.089% { fill: #131B2E; stroke: #263147; stroke-width: 0.5; }
+  96.317%, 100% { fill: #38BDF8; stroke: none; }
 }
-.cell-15 { animation: cellCharge15 15.61s ease-out infinite; }
+.cell-15 { animation: cellCharge15 16.29s ease-out infinite; }
 
 
 @keyframes ionBolt16 {
-  0%, 70.083% { opacity: 0; transform: translate(716px, 97px) scale(0.4); }
-  70.147% { opacity: 1; transform: translate(716px, 97px) scale(1.0); }
-  70.788% { opacity: 1; transform: translate(791px, 97px) scale(1.1); }
-  70.980%, 100% { opacity: 0; transform: translate(791px, 97px); }
+  0%, 67.158% { opacity: 0; transform: translate(716px, 97px) scale(0.4); }
+  67.219% { opacity: 1; transform: translate(716px, 97px) scale(1.0); }
+  67.833% { opacity: 1; transform: translate(791px, 97px) scale(1.1); }
+  68.017%, 100% { opacity: 0; transform: translate(791px, 97px); }
 }
-.bolt-16 { animation: ionBolt16 15.61s linear infinite; }
+.bolt-16 { animation: ionBolt16 16.29s linear infinite; }
 
 @keyframes reticleLock16 {
-  0%, 69.122% { opacity: 0; transform: translate(791px, 97px) scale(1.5) rotate(0deg); }
-  69.891%, 70.788% { opacity: 0.95; transform: translate(791px, 97px) scale(1.0) rotate(45deg); }
-  71.300%, 100% { opacity: 0; transform: translate(791px, 97px) scale(0.6) rotate(90deg); }
+  0%, 66.237% { opacity: 0; transform: translate(791px, 97px) scale(1.5) rotate(0deg); }
+  66.974%, 67.833% { opacity: 0.95; transform: translate(791px, 97px) scale(1.0) rotate(45deg); }
+  68.324%, 100% { opacity: 0; transform: translate(791px, 97px) scale(0.6) rotate(90deg); }
 }
-.reticle-16 { animation: reticleLock16 15.61s ease-out infinite; }
+.reticle-16 { animation: reticleLock16 16.29s ease-out infinite; }
 
 @keyframes pulseRing16 {
-  0%, 70.724% { opacity: 0; transform: translate(791px, 97px) scale(0.2); }
-  70.788% { opacity: 1; transform: translate(791px, 97px) scale(0.5); }
-  72.197% { opacity: 0; transform: translate(791px, 97px) scale(2.3); }
+  0%, 67.772% { opacity: 0; transform: translate(791px, 97px) scale(0.2); }
+  67.833% { opacity: 1; transform: translate(791px, 97px) scale(0.5); }
+  69.184% { opacity: 0; transform: translate(791px, 97px) scale(2.3); }
   100% { opacity: 0; }
 }
-.ring-16 { animation: pulseRing16 15.61s ease-out infinite; }
+.ring-16 { animation: pulseRing16 16.29s ease-out infinite; }
 
 @keyframes cellCharge16 {
-  0%, 70.788% { fill: #A78BFA; stroke: none; }
-  70.916% { fill: #FFFFFF; stroke: #38BDF8; stroke-width: 1.5; }
-  71.557% { fill: #34D399; stroke: #A78BFA; stroke-width: 1.0; }
-  73.030%, 94.875% { fill: #131B2E; stroke: #263147; stroke-width: 0.5; }
-  96.156%, 100% { fill: #A78BFA; stroke: none; }
+  0%, 67.833% { fill: #A78BFA; stroke: none; }
+  67.956% { fill: #FFFFFF; stroke: #38BDF8; stroke-width: 1.5; }
+  68.570% { fill: #34D399; stroke: #A78BFA; stroke-width: 1.0; }
+  69.982%, 95.089% { fill: #131B2E; stroke: #263147; stroke-width: 0.5; }
+  96.317%, 100% { fill: #A78BFA; stroke: none; }
 }
-.cell-16 { animation: cellCharge16 15.61s ease-out infinite; }
+.cell-16 { animation: cellCharge16 16.29s ease-out infinite; }
 
 
 @keyframes ionBolt17 {
-  0%, 74.439% { opacity: 0; transform: translate(716px, 111px) scale(0.4); }
-  74.504% { opacity: 1; transform: translate(716px, 111px) scale(1.0); }
-  75.144% { opacity: 1; transform: translate(791px, 111px) scale(1.1); }
-  75.336%, 100% { opacity: 0; transform: translate(791px, 111px); }
+  0%, 71.332% { opacity: 0; transform: translate(716px, 111px) scale(0.4); }
+  71.393% { opacity: 1; transform: translate(716px, 111px) scale(1.0); }
+  72.007% { opacity: 1; transform: translate(791px, 111px) scale(1.1); }
+  72.192%, 100% { opacity: 0; transform: translate(791px, 111px); }
 }
-.bolt-17 { animation: ionBolt17 15.61s linear infinite; }
+.bolt-17 { animation: ionBolt17 16.29s linear infinite; }
 
 @keyframes reticleLock17 {
-  0%, 73.479% { opacity: 0; transform: translate(791px, 111px) scale(1.5) rotate(0deg); }
-  74.247%, 75.144% { opacity: 0.95; transform: translate(791px, 111px) scale(1.0) rotate(45deg); }
-  75.657%, 100% { opacity: 0; transform: translate(791px, 111px) scale(0.6) rotate(90deg); }
+  0%, 70.411% { opacity: 0; transform: translate(791px, 111px) scale(1.5) rotate(0deg); }
+  71.148%, 72.007% { opacity: 0.95; transform: translate(791px, 111px) scale(1.0) rotate(45deg); }
+  72.498%, 100% { opacity: 0; transform: translate(791px, 111px) scale(0.6) rotate(90deg); }
 }
-.reticle-17 { animation: reticleLock17 15.61s ease-out infinite; }
+.reticle-17 { animation: reticleLock17 16.29s ease-out infinite; }
 
 @keyframes pulseRing17 {
-  0%, 75.080% { opacity: 0; transform: translate(791px, 111px) scale(0.2); }
-  75.144% { opacity: 1; transform: translate(791px, 111px) scale(0.5); }
-  76.553% { opacity: 0; transform: translate(791px, 111px) scale(2.3); }
+  0%, 71.946% { opacity: 0; transform: translate(791px, 111px) scale(0.2); }
+  72.007% { opacity: 1; transform: translate(791px, 111px) scale(0.5); }
+  73.358% { opacity: 0; transform: translate(791px, 111px) scale(2.3); }
   100% { opacity: 0; }
 }
-.ring-17 { animation: pulseRing17 15.61s ease-out infinite; }
+.ring-17 { animation: pulseRing17 16.29s ease-out infinite; }
 
 @keyframes cellCharge17 {
-  0%, 75.144% { fill: #38BDF8; stroke: none; }
-  75.272% { fill: #FFFFFF; stroke: #38BDF8; stroke-width: 1.5; }
-  75.913% { fill: #34D399; stroke: #A78BFA; stroke-width: 1.0; }
-  77.386%, 94.875% { fill: #131B2E; stroke: #263147; stroke-width: 0.5; }
-  96.156%, 100% { fill: #38BDF8; stroke: none; }
+  0%, 72.007% { fill: #38BDF8; stroke: none; }
+  72.130% { fill: #FFFFFF; stroke: #38BDF8; stroke-width: 1.5; }
+  72.744% { fill: #34D399; stroke: #A78BFA; stroke-width: 1.0; }
+  74.156%, 95.089% { fill: #131B2E; stroke: #263147; stroke-width: 0.5; }
+  96.317%, 100% { fill: #38BDF8; stroke: none; }
 }
-.cell-17 { animation: cellCharge17 15.61s ease-out infinite; }
+.cell-17 { animation: cellCharge17 16.29s ease-out infinite; }
 
 
 @keyframes ionBolt18 {
-  0%, 78.796% { opacity: 0; transform: translate(716px, 125px) scale(0.4); }
-  78.860% { opacity: 1; transform: translate(716px, 125px) scale(1.0); }
-  79.500% { opacity: 1; transform: translate(791px, 125px) scale(1.1); }
-  79.693%, 100% { opacity: 0; transform: translate(791px, 125px); }
+  0%, 75.506% { opacity: 0; transform: translate(716px, 125px) scale(0.4); }
+  75.568% { opacity: 1; transform: translate(716px, 125px) scale(1.0); }
+  76.182% { opacity: 1; transform: translate(791px, 125px) scale(1.1); }
+  76.366%, 100% { opacity: 0; transform: translate(791px, 125px); }
 }
-.bolt-18 { animation: ionBolt18 15.61s linear infinite; }
+.bolt-18 { animation: ionBolt18 16.29s linear infinite; }
 
 @keyframes reticleLock18 {
-  0%, 77.835% { opacity: 0; transform: translate(791px, 125px) scale(1.5) rotate(0deg); }
-  78.603%, 79.500% { opacity: 0.95; transform: translate(791px, 125px) scale(1.0) rotate(45deg); }
-  80.013%, 100% { opacity: 0; transform: translate(791px, 125px) scale(0.6) rotate(90deg); }
+  0%, 74.586% { opacity: 0; transform: translate(791px, 125px) scale(1.5) rotate(0deg); }
+  75.322%, 76.182% { opacity: 0.95; transform: translate(791px, 125px) scale(1.0) rotate(45deg); }
+  76.673%, 100% { opacity: 0; transform: translate(791px, 125px) scale(0.6) rotate(90deg); }
 }
-.reticle-18 { animation: reticleLock18 15.61s ease-out infinite; }
+.reticle-18 { animation: reticleLock18 16.29s ease-out infinite; }
 
 @keyframes pulseRing18 {
-  0%, 79.436% { opacity: 0; transform: translate(791px, 125px) scale(0.2); }
-  79.500% { opacity: 1; transform: translate(791px, 125px) scale(0.5); }
-  80.910% { opacity: 0; transform: translate(791px, 125px) scale(2.3); }
+  0%, 76.120% { opacity: 0; transform: translate(791px, 125px) scale(0.2); }
+  76.182% { opacity: 1; transform: translate(791px, 125px) scale(0.5); }
+  77.532% { opacity: 0; transform: translate(791px, 125px) scale(2.3); }
   100% { opacity: 0; }
 }
-.ring-18 { animation: pulseRing18 15.61s ease-out infinite; }
+.ring-18 { animation: pulseRing18 16.29s ease-out infinite; }
 
 @keyframes cellCharge18 {
-  0%, 79.500% { fill: #0284C7; stroke: none; }
-  79.628% { fill: #FFFFFF; stroke: #38BDF8; stroke-width: 1.5; }
-  80.269% { fill: #34D399; stroke: #A78BFA; stroke-width: 1.0; }
-  81.742%, 94.875% { fill: #131B2E; stroke: #263147; stroke-width: 0.5; }
-  96.156%, 100% { fill: #0284C7; stroke: none; }
+  0%, 76.182% { fill: #0284C7; stroke: none; }
+  76.304% { fill: #FFFFFF; stroke: #38BDF8; stroke-width: 1.5; }
+  76.918% { fill: #34D399; stroke: #A78BFA; stroke-width: 1.0; }
+  78.330%, 95.089% { fill: #131B2E; stroke: #263147; stroke-width: 0.5; }
+  96.317%, 100% { fill: #0284C7; stroke: none; }
 }
-.cell-18 { animation: cellCharge18 15.61s ease-out infinite; }
+.cell-18 { animation: cellCharge18 16.29s ease-out infinite; }
+
+
+@keyframes ionBolt19 {
+  0%, 79.681% { opacity: 0; transform: translate(730px, 125px) scale(0.4); }
+  79.742% { opacity: 1; transform: translate(730px, 125px) scale(1.0); }
+  80.356% { opacity: 1; transform: translate(805px, 125px) scale(1.1); }
+  80.540%, 100% { opacity: 0; transform: translate(805px, 125px); }
+}
+.bolt-19 { animation: ionBolt19 16.29s linear infinite; }
+
+@keyframes reticleLock19 {
+  0%, 78.760% { opacity: 0; transform: translate(805px, 125px) scale(1.5) rotate(0deg); }
+  79.497%, 80.356% { opacity: 0.95; transform: translate(805px, 125px) scale(1.0) rotate(45deg); }
+  80.847%, 100% { opacity: 0; transform: translate(805px, 125px) scale(0.6) rotate(90deg); }
+}
+.reticle-19 { animation: reticleLock19 16.29s ease-out infinite; }
+
+@keyframes pulseRing19 {
+  0%, 80.295% { opacity: 0; transform: translate(805px, 125px) scale(0.2); }
+  80.356% { opacity: 1; transform: translate(805px, 125px) scale(0.5); }
+  81.707% { opacity: 0; transform: translate(805px, 125px) scale(2.3); }
+  100% { opacity: 0; }
+}
+.ring-19 { animation: pulseRing19 16.29s ease-out infinite; }
+
+@keyframes cellCharge19 {
+  0%, 80.356% { fill: #0C4A6E; stroke: none; }
+  80.479% { fill: #FFFFFF; stroke: #38BDF8; stroke-width: 1.5; }
+  81.093% { fill: #34D399; stroke: #A78BFA; stroke-width: 1.0; }
+  82.505%, 95.089% { fill: #131B2E; stroke: #263147; stroke-width: 0.5; }
+  96.317%, 100% { fill: #0C4A6E; stroke: none; }
+}
+.cell-19 { animation: cellCharge19 16.29s ease-out infinite; }
 
 
 @keyframes sonarScan {
@@ -1077,7 +1111,7 @@
     <rect x="800" y="78" width="10" height="10" rx="2" fill="#131B2E"/>
     <rect x="800" y="92" width="10" height="10" rx="2" fill="#131B2E"/>
     <rect x="800" y="106" width="10" height="10" rx="2" fill="#131B2E"/>
-    <rect x="800" y="120" width="10" height="10" rx="2" fill="#131B2E"/>
+    <rect class="cell-19" x="800" y="120" width="10" height="10" rx="2" fill="#0C4A6E"/>
     <rect x="800" y="134" width="10" height="10" rx="2" fill="#131B2E"/>
     <rect x="800" y="148" width="10" height="10" rx="2" fill="#131B2E"/>
     <rect x="800" y="162" width="10" height="10" rx="2" fill="#131B2E"/>
@@ -1139,6 +1173,9 @@
     <g class="reticle-18">
       <rect x="-8" y="-8" width="16" height="16" rx="2" fill="none" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="4 3" />
     </g>
+    <g class="reticle-19">
+      <rect x="-8" y="-8" width="16" height="16" rx="2" fill="none" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="4 3" />
+    </g>
 
   <!-- Impact Rings -->
   
@@ -1160,6 +1197,7 @@
     <circle class="ring-16" cx="0" cy="0" r="10" fill="none" stroke="#34D399" stroke-width="2" />
     <circle class="ring-17" cx="0" cy="0" r="10" fill="none" stroke="#34D399" stroke-width="2" />
     <circle class="ring-18" cx="0" cy="0" r="10" fill="none" stroke="#34D399" stroke-width="2" />
+    <circle class="ring-19" cx="0" cy="0" r="10" fill="none" stroke="#34D399" stroke-width="2" />
 
   <!-- Ion Plasma Bolts -->
   
@@ -1253,6 +1291,11 @@
       <ellipse cx="-5" cy="0" rx="9" ry="1.8" fill="#38BDF8" opacity="0.85" />
       <ellipse cx="-11" cy="0" rx="6" ry="1.2" fill="#7C3AED" opacity="0.7" />
     </g>
+    <g class="bolt-19" filter="url(#ionGlow)">
+      <ellipse cx="0" cy="0" rx="7" ry="2.2" fill="#FFFFFF" />
+      <ellipse cx="-5" cy="0" rx="9" ry="1.8" fill="#38BDF8" opacity="0.85" />
+      <ellipse cx="-11" cy="0" rx="6" ry="1.2" fill="#7C3AED" opacity="0.7" />
+    </g>
 
   <!-- BELUGA-X1 Cyber Starfighter -->
   <g class="beluga-ship">
@@ -1273,7 +1316,7 @@
 
   <!-- Bottom Arcade Scoreboard & Legend -->
   <g transform="translate(72, 212)">
-    <text x="0" y="8" fill="#94A3B8" font-size="9.5" font-weight="600" font-family="ui-monospace, SFMono-Regular, monospace">SCORE: 1,550 PTS • 155 CONTRIBUTIONS • 18 TARGETS</text>
+    <text x="0" y="8" fill="#94A3B8" font-size="9.5" font-weight="600" font-family="ui-monospace, SFMono-Regular, monospace">SCORE: 1,560 PTS • 156 CONTRIBUTIONS • 19 TARGETS</text>
     <g transform="translate(624, 0)">
       <text x="-26" y="8" fill="#64748B" font-size="8.5" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">Less</text>
       <rect x="0" y="0" width="9" height="9" rx="2" fill="#131B2E"/>
